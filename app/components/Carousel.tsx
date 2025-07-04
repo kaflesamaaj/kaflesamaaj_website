@@ -36,7 +36,8 @@ export function Carousel() {
             <div className="embla  w-full" ref={emblaRef}>
                 <div className="embla__container ">
                     <CarouselItem imageUrl={"https://kaflesamaj.com/uploads/sliders/1655986453_6039.jpg"}
-                                  title={"Test"}/>
+                                  title={"समाजको २०औं वार्षिक साधारणसभा तथा ९औं अधिवेशन पुस ३ गते"}
+                                    description={"काठमाडौं । काफ्ले समाजले आफ्नो स्थापनाको २०औं वार्षिक साधारणसभा यही आउँदा पुस ३ गते काठमाडौंमा सम्पन्न गर्ने भएको छ । बन्धुत्वबीच भाइचाराको सम्बन्ध विस्तार गर्दै देश तथा विदेशमा छरिएर रहेका बन्धुहरूलाई एकताबद्ध गर्दै आएको समाजले सोही दिन ९औं अधिवेशन पनि सम्पन्न गर्न लागेको छ ।"}/>
                     <CarouselItem imageUrl={"https://kaflesamaj.com/uploads/sliders/1655986453_6039.jpg"}
                                   title={"Another Test"}/>
                 </div>
