@@ -1,0 +1,716 @@
+[
+  {
+    "id": "prakash-kafle",
+    "name": {
+      "ne": "प्रकाश काफ्ले",
+      "en": "Prakash Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777731534.jpg"
+    },
+    "address": {
+      "ne": "Bharatpur-07, Chitwan"
+    },
+    "membershipType": "lifetime",
+    "order": 0,
+    "legacyUrl": "https://kaflesamaj.com/member/27"
+  },
+  {
+    "id": "mukund-prasad-kafle",
+    "name": {
+      "ne": "मुकुन्द प्रसाद काफ्ले",
+      "en": "Mukund Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886763.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 1,
+    "legacyUrl": "https://kaflesamaj.com/member/28"
+  },
+  {
+    "id": "devlal-kafle",
+    "name": {
+      "ne": "देवलाल काफ्ले",
+      "en": "Devlal Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886742.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 2,
+    "legacyUrl": "https://kaflesamaj.com/member/29"
+  },
+  {
+    "id": "tekraj-kafle",
+    "name": {
+      "ne": "टेकराज काफ्ले",
+      "en": "Tekraj Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886718.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 3,
+    "legacyUrl": "https://kaflesamaj.com/member/30"
+  },
+  {
+    "id": "narabhupal-kafle",
+    "name": {
+      "ne": "नर भुपाल काफ्ले",
+      "en": "Narabhupal Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886657.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 4,
+    "legacyUrl": "https://kaflesamaj.com/member/31"
+  },
+  {
+    "id": "baburam-kafle",
+    "name": {
+      "ne": "बाबुराम काफ्ले",
+      "en": "Baburam Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886478.jpeg"
+    },
+    "address": {
+      "ne": "Bihadi -05, Paiyu, Parbat"
+    },
+    "membershipType": "lifetime",
+    "order": 5,
+    "legacyUrl": "https://kaflesamaj.com/member/32"
+  },
+  {
+    "id": "rajendra-kafle",
+    "name": {
+      "ne": "राजेन्द्र काफ्ले",
+      "en": "Rajendra Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886093.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 6,
+    "legacyUrl": "https://kaflesamaj.com/member/33"
+  },
+  {
+    "id": "durga-prasad-kafle",
+    "name": {
+      "ne": "दुर्गा प्रसाद काफ्ले",
+      "en": "Durga Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886078.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 7,
+    "legacyUrl": "https://kaflesamaj.com/member/34"
+  },
+  {
+    "id": "jyankumari-kafle",
+    "name": {
+      "ne": "ज्ञानकुमारी काफ्ले",
+      "en": "Jyankumari Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886063.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 8,
+    "legacyUrl": "https://kaflesamaj.com/member/35"
+  },
+  {
+    "id": "nabraj-kafle",
+    "name": {
+      "ne": "नवराज काफ्ले",
+      "en": "Nabraj Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886042.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 9,
+    "legacyUrl": "https://kaflesamaj.com/member/36"
+  },
+  {
+    "id": "dilaram-kafle",
+    "name": {
+      "ne": "दिलाराम काफ्ले",
+      "en": "Dilaram Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777886025.jfif"
+    },
+    "membershipType": "lifetime",
+    "order": 10,
+    "legacyUrl": "https://kaflesamaj.com/member/37"
+  },
+  {
+    "id": "gopal-prasad-kafle",
+    "name": {
+      "ne": "गाेपाल काफ्ले",
+      "en": "Gopal Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777883198.jpg"
+    },
+    "address": {
+      "ne": "कलैया तथा गाेठाटार बाल्िङ काभ्रे"
+    },
+    "membershipType": "lifetime",
+    "order": 11,
+    "legacyUrl": "https://kaflesamaj.com/member/38"
+  },
+  {
+    "id": "gunaraj-kafle",
+    "name": {
+      "ne": "गुणराज काफ्ले",
+      "en": "Gunaraj Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777884227.jpg"
+    },
+    "address": {
+      "ne": "Solukjumbu"
+    },
+    "membershipType": "lifetime",
+    "order": 12,
+    "legacyUrl": "https://kaflesamaj.com/member/39"
+  },
+  {
+    "id": "laxman-biyogi-kafle",
+    "name": {
+      "ne": "लक्ष्मण वियाेगि काफ्ले",
+      "en": "Laxman Biyogi Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777884358.jpg"
+    },
+    "address": {
+      "ne": "Waling-03, Syangja"
+    },
+    "membershipType": "lifetime",
+    "order": 13,
+    "legacyUrl": "https://kaflesamaj.com/member/40"
+  },
+  {
+    "id": "ramkrishna-kafle",
+    "name": {
+      "ne": "रामकृण्ण काफ्ले",
+      "en": "Ramkrishna Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777884451.jpg"
+    },
+    "address": {
+      "ne": "Kathmandu"
+    },
+    "membershipType": "lifetime",
+    "order": 14,
+    "legacyUrl": "https://kaflesamaj.com/member/41"
+  },
+  {
+    "id": "laxmi-kafle",
+    "name": {
+      "ne": "लक्ष्मी काफ्ले",
+      "en": "Laxmi Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777884990.jfif"
+    },
+    "address": {
+      "ne": "Kathmandu"
+    },
+    "membershipType": "lifetime",
+    "order": 15,
+    "legacyUrl": "https://kaflesamaj.com/member/42"
+  },
+  {
+    "id": "deependra-prasad-kafle",
+    "name": {
+      "ne": "दिपेन्द्र प्रसाद काफ्ले",
+      "en": "Deependra Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777884960.jpg"
+    },
+    "address": {
+      "ne": "Waling-02, Syangja"
+    },
+    "membershipType": "lifetime",
+    "order": 16,
+    "legacyUrl": "https://kaflesamaj.com/member/43"
+  },
+  {
+    "id": "raj-kumar-kafle",
+    "name": {
+      "ne": "राज कुमार काफ्ले",
+      "en": "Raj Kumar Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777885068.jpg"
+    },
+    "membershipType": "lifetime",
+    "order": 17,
+    "legacyUrl": "https://kaflesamaj.com/member/44"
+  },
+  {
+    "id": "dev-krishna-kafle",
+    "name": {
+      "ne": "देव कृण्ण काफ्ले",
+      "en": "Dev Krishna Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777885617.jpg"
+    },
+    "address": {
+      "ne": "Kaski"
+    },
+    "membershipType": "lifetime",
+    "order": 18,
+    "legacyUrl": "https://kaflesamaj.com/member/46"
+  },
+  {
+    "id": "nawaraj-kafle",
+    "name": {
+      "ne": "नवराज काफ्ले",
+      "en": "Nawaraj Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777885686.jpg"
+    },
+    "address": {
+      "ne": "Bhakatpur"
+    },
+    "membershipType": "lifetime",
+    "order": 19,
+    "legacyUrl": "https://kaflesamaj.com/member/47"
+  },
+  {
+    "id": "kedar-prasad-kafle",
+    "name": {
+      "ne": "केदार प्रसाद काफ्ले",
+      "en": "Kedar Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777885760.jpg"
+    },
+    "address": {
+      "ne": "Bhakatpur"
+    },
+    "membershipType": "lifetime",
+    "order": 20,
+    "legacyUrl": "https://kaflesamaj.com/member/48"
+  },
+  {
+    "id": "laxman-kafle",
+    "name": {
+      "ne": "लक्ष्मण काफ्ले",
+      "en": "Laxman Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777885788.jpg"
+    },
+    "address": {
+      "ne": "Bhirkot, Dolakha"
+    },
+    "membershipType": "lifetime",
+    "order": 21,
+    "legacyUrl": "https://kaflesamaj.com/member/49"
+  },
+  {
+    "id": "manmohan-raj-kafle",
+    "name": {
+      "ne": "मनमाेहन राज काफ्ले",
+      "en": "Manmohan Raj Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1777885949.jpg"
+    },
+    "address": {
+      "ne": "Kathmandu"
+    },
+    "membershipType": "lifetime",
+    "order": 22,
+    "legacyUrl": "https://kaflesamaj.com/member/50"
+  },
+  {
+    "id": "kamal-prasad-kafle",
+    "name": {
+      "ne": "कमल प्रसाद काफ्ले",
+      "en": "Kamal Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1748793637.jpg"
+    },
+    "address": {
+      "ne": "थुलुङदुध कोशी"
+    },
+    "membershipType": "lifetime",
+    "order": 23,
+    "legacyUrl": "https://kaflesamaj.com/member/23"
+  },
+  {
+    "id": "dilliram-kaphle",
+    "name": {
+      "ne": "Dilliram Kaphle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1748794876.jpg"
+    },
+    "address": {
+      "ne": "थुलुङदुध कोशी"
+    },
+    "membershipType": "lifetime",
+    "order": 24,
+    "legacyUrl": "https://kaflesamaj.com/member/24"
+  },
+  {
+    "id": "ashok-kafle",
+    "name": {
+      "ne": "अशोक काफ्ले",
+      "en": "Ashok Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1630582568.jpg"
+    },
+    "membershipType": "lifetime",
+    "founder": true,
+    "order": 25,
+    "legacyUrl": "https://kaflesamaj.com/member/15"
+  },
+  {
+    "id": "kamal-prashad-kafle",
+    "name": {
+      "ne": "कमल प्रशाद काफ्ले",
+      "en": "Kamal Prashad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/member/main__1630581732.jpg"
+    },
+    "membershipType": "lifetime",
+    "founder": true,
+    "order": 26,
+    "legacyUrl": "https://kaflesamaj.com/member/12"
+  },
+  {
+    "id": "khyam-narayan-kafle",
+    "name": {
+      "ne": "ख्यामनारायण काफ्ले",
+      "en": "Khyam Narayan Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1641125157_2368.jpg"
+    },
+    "address": {
+      "ne": "भीरकाेट-३, स्याङ्जा",
+      "en": "Bhirkot-3, Syangja"
+    },
+    "phone": "9856031560",
+    "order": 0,
+    "legacyUrl": "https://kaflesamaj.com/committee/khyam-narayan-kafle"
+  },
+  {
+    "id": "kamal-prasad-kafle-2",
+    "name": {
+      "ne": "कमल प्रसाद काफ्ले",
+      "en": "Kamal Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777872137_3888.jfif"
+    },
+    "order": 1,
+    "legacyUrl": "https://kaflesamaj.com/committee/kamal-prasad-kafle"
+  },
+  {
+    "id": "deependra-kafle",
+    "name": {
+      "ne": "दीपेन्द्र काफ्ले",
+      "en": "Deependra Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777910964_6136.jpg"
+    },
+    "address": {
+      "ne": "वालिङ्ग -०२, अर्मादीखाेला, स्याङ्गजा",
+      "en": "Waling-02, Armadikhola, Syangja"
+    },
+    "phone": "9851249798",
+    "order": 2,
+    "legacyUrl": "https://kaflesamaj.com/committee/deependra-kafle"
+  },
+  {
+    "id": "damodar-kafle",
+    "name": {
+      "ne": "दामाेदर काफ्ले",
+      "en": "Damodar Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777872224_6475.jfif"
+    },
+    "order": 3,
+    "legacyUrl": "https://kaflesamaj.com/committee/damodar-kafle"
+  },
+  {
+    "id": "deviprasad-sharma-kafle",
+    "name": {
+      "ne": "देविप्रसाद शर्मा काफ्ले",
+      "en": "Deviprasad Sharma Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777875250_6990.jpg"
+    },
+    "address": {
+      "ne": "भीरकाेट-३, स्याङ्जा",
+      "en": "Bhirkot 3, Mukubari, Syangja"
+    },
+    "phone": "9841346213",
+    "order": 4,
+    "legacyUrl": "https://kaflesamaj.com/committee/deviprasad-sharma-kafle"
+  },
+  {
+    "id": "ashok-kafle-2",
+    "name": {
+      "ne": "अशाेक काफ्ले",
+      "en": "Ashok Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777909028_3754.jpg"
+    },
+    "address": {
+      "ne": "सिन्धुली",
+      "en": "Sindhuli"
+    },
+    "phone": "9844008518",
+    "order": 5,
+    "legacyUrl": "https://kaflesamaj.com/committee/ashok-kafle"
+  },
+  {
+    "id": "krishna-prasad-kafle",
+    "name": {
+      "ne": "कृष्ण प्रसाद काफ्ले",
+      "en": "Krishna Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777947893_6881.jpg"
+    },
+    "address": {
+      "ne": "पोखरा -६, कास्की",
+      "en": "Pokhara -6, Kaski"
+    },
+    "phone": "9856020466",
+    "order": 6,
+    "legacyUrl": "https://kaflesamaj.com/committee/krishna-prasad-kafle"
+  },
+  {
+    "id": "raju-prasad-kafle",
+    "name": {
+      "ne": "राजु प्रसाद काफ्ले",
+      "en": "Raju Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777947733_1191.jpg"
+    },
+    "address": {
+      "ne": "पर्वत",
+      "en": "Parbat"
+    },
+    "phone": "9858022330",
+    "order": 7,
+    "legacyUrl": "https://kaflesamaj.com/committee/raju-prasad-kafle"
+  },
+  {
+    "id": "toyanath-kafle",
+    "name": {
+      "ne": "ताेयानाथ काफ्ले",
+      "en": "Toyanath Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777956051_5962.png"
+    },
+    "address": {
+      "ne": "अर्जुनधारा-०६, झापा",
+      "en": "Arjundhara-06, Jhapa"
+    },
+    "phone": "9842712768",
+    "order": 8,
+    "legacyUrl": "https://kaflesamaj.com/committee/toyanath-kafle"
+  },
+  {
+    "id": "padamraj-kafle",
+    "name": {
+      "ne": "पदमराज काफ्ले",
+      "en": "Padamraj Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777873357_3073.jfif"
+    },
+    "order": 9,
+    "legacyUrl": "https://kaflesamaj.com/committee/padamraj-kafle"
+  },
+  {
+    "id": "durgadevi-khanal-kafle",
+    "name": {
+      "ne": "दुर्गादेवि खनाल काफ्ले",
+      "en": "Durgadevi Khanal Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1787648604_8874.jpeg"
+    },
+    "order": 10,
+    "legacyUrl": "https://kaflesamaj.com/committee/durgadevi-khanal-kafle"
+  },
+  {
+    "id": "dilliram-kafle",
+    "name": {
+      "ne": "डिल्लिराम काफ्ले",
+      "en": "Dilliram Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777873609_4653.jfif"
+    },
+    "order": 11,
+    "legacyUrl": "https://kaflesamaj.com/committee/dilliram-kafle"
+  },
+  {
+    "id": "gopal-kafle",
+    "name": {
+      "ne": "गाेपाल काफ्ले",
+      "en": "Gopal Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777947605_8536.jpg"
+    },
+    "address": {
+      "ne": "झापा",
+      "en": "Jhapa"
+    },
+    "phone": "9852674393",
+    "order": 12,
+    "legacyUrl": "https://kaflesamaj.com/committee/gopal-kafle"
+  },
+  {
+    "id": "arjun-kafle",
+    "name": {
+      "ne": "अर्जुन काफ्ले",
+      "en": "Arjun Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777909236_8760.jpg"
+    },
+    "address": {
+      "ne": "चाँगुनारायण-०७ बागेश्वरी, भक्तपुर",
+      "en": "Chagunarayan-07, Bageshwori, Bhaktapur"
+    },
+    "phone": "9849034660",
+    "order": 13,
+    "legacyUrl": "https://kaflesamaj.com/committee/arjun-kafle"
+  },
+  {
+    "id": "bhupraj-kafle",
+    "name": {
+      "ne": "भुपराज काफ्ले",
+      "en": "Bhupraj Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777873833_5427.jfif"
+    },
+    "order": 14,
+    "legacyUrl": "https://kaflesamaj.com/committee/bhupraj-kafle"
+  },
+  {
+    "id": "mukund-prasad-kafle-2",
+    "name": {
+      "ne": "मुकुन्द प्रसाद काफ्ले",
+      "en": "Mukund Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777873927_2329.jfif"
+    },
+    "order": 15,
+    "legacyUrl": "https://kaflesamaj.com/committee/mukund-prasad-kafle"
+  },
+  {
+    "id": "devlal-kafle-2",
+    "name": {
+      "ne": "देवलाल काफ्ले",
+      "en": "Devlal Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777873985_1280.jfif"
+    },
+    "order": 16,
+    "legacyUrl": "https://kaflesamaj.com/committee/devlal-kafle"
+  },
+  {
+    "id": "rajendra-kafle-2",
+    "name": {
+      "ne": "राजेन्द्र काफ्ले",
+      "en": "Rajendra Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777874049_1625.jfif"
+    },
+    "order": 17,
+    "legacyUrl": "https://kaflesamaj.com/committee/rajendra-kafle"
+  },
+  {
+    "id": "durga-prasad-kafle-2",
+    "name": {
+      "ne": "दुर्गा प्रसाद काफ्ले",
+      "en": "Durga Prasad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1777874120_5890.jfif"
+    },
+    "order": 18,
+    "legacyUrl": "https://kaflesamaj.com/committee/durga-prasad-kafle"
+  },
+  {
+    "id": "gyan-kumari-kafle",
+    "name": {
+      "ne": "ज्ञान कुमारी काफ्ले",
+      "en": "Gyan Kumari Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1787648731_1837.jpeg"
+    },
+    "order": 19,
+    "legacyUrl": "https://kaflesamaj.com/committee/gyan-faumari-kafle"
+  },
+  {
+    "id": "gopal-prashad-kafle",
+    "name": {
+      "ne": "गोपाल प्रशाद काफ्ले",
+      "en": "Gopal Prashad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1630584276_7206.jpg"
+    },
+    "address": {
+      "ne": "झापा नेपाल",
+      "en": "Jhapa Nepal"
+    },
+    "order": 0,
+    "legacyUrl": "https://kaflesamaj.com/committee/gopal-prashad-kafle"
+  },
+  {
+    "id": "devi-prashad-kafle",
+    "name": {
+      "ne": "देवी प्रशाद काफ्ले",
+      "en": "Devi Prashad Kafle"
+    },
+    "photo": {
+      "url": "https://kaflesamaj.com/uploads/committee_managements/1630584585_7736.jpg"
+    },
+    "address": {
+      "ne": "बिराटनगर नेपाल",
+      "en": "Biratnagar Nepal"
+    },
+    "order": 0,
+    "legacyUrl": "https://kaflesamaj.com/committee/devi-prashad-kafle"
+  }
+]
