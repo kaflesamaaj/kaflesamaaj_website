@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import Image from "next/image";
 import {getTranslations, setRequestLocale} from "next-intl/server";
-import {ArrowRight, Download, FileDown, FileText, GitBranch, Globe, Heart, Layers, Network, Plus, Search, Smartphone, UserPlus, Users} from "lucide-react";
+import {ArrowRight, BookOpen, Download, FileDown, FileText, GitBranch, Globe, Heart, Layers, Network, Plus, Search, Smartphone, UserPlus, Users} from "lucide-react";
 import {Link} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
 import {getBanshawaliVersions, getPost, getPublications} from "@/lib/content";
@@ -231,7 +231,7 @@ export default async function Page({params}: Props) {
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {downloads.map((d, i) => (
                             <li key={d.id}>
-                                <a href={d.href} className="group flex h-full flex-col gap-6 rounded-[1.75rem] bg-surface p-6 hover:bg-surface-strong md:p-7">
+                                <div className="flex h-full flex-col gap-6 rounded-[1.75rem] bg-surface p-6 md:p-7">
                                     <div className="flex items-start justify-between gap-4">
                                         <span className="grid size-12 place-items-center rounded-xl bg-icon text-primary">
                                             <FileText className="size-5" strokeWidth={1.75} aria-hidden/>
@@ -243,10 +243,16 @@ export default async function Page({params}: Props) {
                                         <p className="text-meta text-muted-foreground">{[d.date, d.size].filter(Boolean).join(" · ")}</p>
                                         {d.description && <p className="mt-1 line-clamp-3 text-small text-muted-foreground">{d.description}</p>}
                                     </div>
-                                    <span className="mt-auto inline-flex h-10 w-fit items-center gap-2 rounded-full bg-foreground px-4 text-small font-semibold text-background group-hover:bg-foreground/85">
-                                        <Download className="size-4" aria-hidden/> {t("banshabali_page.download")}
-                                    </span>
-                                </a>
+                                    {/* Reading (new tab, every version switchable there) comes first; downloading is secondary. */}
+                                    <div className="mt-auto flex flex-wrap items-center gap-1">
+                                        <Link href={d.readHref} target="_blank" className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-small font-semibold text-background hover:bg-foreground/85">
+                                            <BookOpen className="size-4" aria-hidden/> {t("banshabali_page.read")}
+                                        </Link>
+                                        <a href={d.href} className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-small font-semibold text-foreground hover:bg-background/60">
+                                            <Download className="size-4" aria-hidden/> {t("banshabali_page.download")}
+                                        </a>
+                                    </div>
+                                </div>
                             </li>
                         ))}
                     </ul>

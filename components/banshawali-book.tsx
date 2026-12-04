@@ -1,10 +1,11 @@
 import Image from "next/image";
+import {Link} from "@/i18n/navigation";
 import {cn} from "@/lib/utils";
 
 interface BanshawaliBookProps {
     /** Text printed on the spine. */
     spine: string;
-    /** When set, the book links to this file (the Banshawali PDF). */
+    /** When set, the book opens this page (the Banshabali reader) in a new tab. */
     href?: string;
     /** Accessible name for the link. */
     label?: string;
@@ -37,8 +38,8 @@ export function BanshawaliBook({spine, href, label, className}: BanshawaliBookPr
 
     if (!href) return <div className={cn("w-fit", className)}>{book}</div>;
     return (
-        <a href={href} target="_blank" rel="noopener" aria-label={label} className={cn("block w-fit rounded-xl", className)}>
+        <Link href={href} target="_blank" aria-label={label} className={cn("block w-fit rounded-xl", className)}>
             {book}
-        </a>
+        </Link>
     );
 }

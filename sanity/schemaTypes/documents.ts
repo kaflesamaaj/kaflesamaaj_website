@@ -6,6 +6,9 @@ import {DocumentTextIcon} from "@sanity/icons/DocumentText";
 import {ImagesIcon} from "@sanity/icons/Images";
 import {UserIcon} from "@sanity/icons/User";
 import {requireNepali} from "./locale";
+import {apiVersion} from "../env";
+import {pdfWebWarning} from "../lib/pdf-check";
+import {viewablePdfUrl} from "../../lib/pdf-url";
 import {BanshabaliPersonInput, banshabaliChoice} from "../components/BanshabaliInputs";
 
 const committeeChoice = banshabaliChoice("committees");
@@ -279,9 +282,21 @@ export const banshawaliVersion = defineType({
         defineField({
             name: "file",
             title: "PDF",
+            description: "Read on the site page by page. Large files should be exported with object streams so they open instantly.",
             type: "file",
             options: {accept: "application/pdf"},
-            validation: (r) => r.required(),
+            validation: (r) => [
+                r.required(),
+                // Warns (doesn't block) when the file would have to be downloaded almost whole before its first page shows.
+                r
+                    .custom(async (file: {asset?: {_ref?: string}} | undefined, context) => {
+                        const ref = file?.asset?._ref;
+                        if (!ref) return true;
+                        const asset = await context.getClient({apiVersion}).fetch<{url: string; size: number} | null>("*[_id == $ref][0]{url, size}", {ref});
+                        return (asset && (await pdfWebWarning(viewablePdfUrl(asset.url), asset.size))) ?? true;
+                    })
+                    .warning(),
+            ],
         }),
         defineField({
             name: "available",
