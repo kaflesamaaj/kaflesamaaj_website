@@ -1,23 +1,16 @@
 import type {Metadata, Viewport} from "next";
 import type {ReactNode} from "react";
-import {Mukta} from "next/font/google";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import {localeMeta, routing} from "@/i18n/routing";
-import {SITE_URL} from "@/lib/seo";
+import {INDEXABLE, SITE_URL} from "@/lib/seo";
 import {ThemeProvider} from "@/components/theme-provider";
 import {TooltipProvider} from "@/components/ui/tooltip";
 import {SiteHeader} from "@/components/site-header";
 import {SiteFooter} from "@/components/site-footer";
+import {mukta} from "@/lib/fonts";
 import "../globals.css";
-
-const mukta = Mukta({
-    subsets: ["latin", "devanagari"],
-    weight: ["300", "400", "500", "600", "700", "800"],
-    variable: "--font-mukta",
-    display: "swap",
-});
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({locale}));
@@ -37,7 +30,7 @@ export async function generateMetadata({params}: Omit<Props, "children">): Promi
         keywords: t("keywords"),
         applicationName: t("site_name"),
         icons: {icon: "/assets/brand_icons/Brand.png"},
-        robots: {index: true, follow: true},
+        robots: {index: INDEXABLE, follow: INDEXABLE},
         openGraph: {siteName: t("site_name"), locale: localeMeta[locale].ogLocale, type: "website"},
     };
 }

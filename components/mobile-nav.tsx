@@ -60,7 +60,7 @@ export function MobileNav() {
                                 <Network/> {t("nav.digital_banshabali")}
                             </Link>
                         </Button>
-                        <Button asChild size="lg" variant="outline" className="h-12 rounded-xl border-primary/30 text-base text-primary hover:bg-primary-soft hover:text-primary">
+                        <Button asChild size="lg" variant="ghost" className="h-11 rounded-xl text-base font-medium text-foreground/70 hover:text-foreground">
                             <Link href="/donate" onClick={() => setOpen(false)}>
                                 <Heart/> {t("nav.donate")}
                             </Link>

@@ -54,6 +54,8 @@ const nextConfig: NextConfig = {
     poweredByHeader: false,
     reactStrictMode: true,
     images: {
+        // 75 for pages; 90 for the family card images painted in the browser (components/family/paint.ts).
+        qualities: [75, 90],
         remotePatterns: [
             {protocol: "https", hostname: "cdn.sanity.io"},
             // Migrated content is served from the old site until it is imported into Sanity (npm run seed)

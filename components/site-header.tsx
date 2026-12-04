@@ -26,18 +26,15 @@ export async function SiteHeader() {
 
                 <div className="ml-auto flex items-center gap-1">
                     {/*
-                      * Donate: the one warm call to action in the bar. A vermilion pill with a
-                      * marigold heart "token", a soft glow in its own colour and a thin top
-                      * highlight. Hover is an instant state change (the site has no motion):
-                      * the heart tilts and grows, the pill deepens.
+                      * Priority, left to right: Donate is tertiary (a quiet text link, desktop
+                      * only; the mobile menu has it too), the Digital Banshabali is the one
+                      * filled button in the bar.
                       */}
                     <Link
                         href="/donate"
-                        className="group tone-vermilion hidden h-10 shrink-0 items-center gap-2 rounded-full bg-tone pr-4 pl-1.5 text-small font-semibold whitespace-nowrap text-tone-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_8px_20px_-8px_var(--vermilion)] hover:bg-tone-ink dark:hover:bg-tone-soft dark:hover:text-tone-ink md:inline-flex"
+                        className="hidden h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-small font-medium whitespace-nowrap text-foreground/70 hover:bg-surface hover:text-foreground lg:inline-flex"
                     >
-                        <span className="tone-marigold grid size-7 place-items-center rounded-full bg-tone text-tone-fg shadow-[inset_0_-1px_0_rgb(0_0_0/0.12)] group-hover:scale-110 group-hover:-rotate-12">
-                            <Heart className="size-3.5 fill-current" aria-hidden/>
-                        </span>
+                        <Heart className="size-4" aria-hidden/>
                         {t("nav.donate")}
                     </Link>
                     <Button asChild className="hidden h-10 rounded-full px-5 has-[>svg]:px-5 text-small font-semibold sm:inline-flex">

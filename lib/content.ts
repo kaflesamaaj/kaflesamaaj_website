@@ -13,6 +13,8 @@ import {
     type ApiPersonWithRoles,
     type ApiPost,
     type ApiRoster,
+    type ApiRun,
+    type ApiUpdates,
     banshabaliAll,
     banshabaliGet,
     banshabaliPaged,
@@ -339,6 +341,83 @@ function toMember(a: ApiAssignment, extras: Map<number, ProfileExtras>, locale: 
     const role = toRole(a, locale);
     return {...role, role: role.title, person: toPerson(a.person!, extras, locale)};
 }
+
+/** A recent death or birth from the Banshabali, worded as the Banshabali words it (Nepali). */
+export interface FamilyUpdate {
+    id: string;
+    kind: "death" | "birth";
+    /** हार्दिक श्रद्धाञ्जली / शुभ जन्म: the card's heading, always Nepali like the message. */
+    heading: string;
+    /** The same, in the visitor's language, for labels. */
+    title: string;
+    name: string;
+    gender: "M" | "F";
+    /** Card size (thumbnail) and image size (original) photos; null when Banshabali has none. */
+    photo: string | null;
+    photoFull: string | null;
+    birth: string;
+    death: string;
+    naming: string | null;
+    /** Nepali: the BS date in words (२०८३ कात्तिक २४). English: the AD date. */
+    date: string;
+    dateTime: string | null;
+    address: string | null;
+    tribute: ApiRun[];
+    closing: ApiRun[];
+    signOffLabel: string;
+    signOff: string;
+    rite: {day: number; span: number} | null;
+    url: string;
+}
+
+/** Who signs the cards: "डिजिटल काफ्ले वंशावली", its domain and icon. */
+export interface FamilyBrand {
+    label: string;
+    domain: string;
+    icon: string | null;
+}
+
+export interface FamilyFeedData {
+    items: FamilyUpdate[];
+    brand: FamilyBrand | null;
+    feedUrl: string | null;
+}
+
+const plain = (runs: ApiRun[] | undefined) => (runs ?? []).map((r) => r.t).join("");
+
+/**
+ * The family feed: condolences and congratulations, newest first, with the
+ * brand that signs them and the Banshabali's own feed page. Empty when
+ * Banshabali is unreachable.
+ */
+export const getFamilyUpdates = cache(async (locale: Locale, days = 60, limit = 8): Promise<FamilyFeedData> => {
+    const data = await banshabaliGet<ApiUpdates>("updates/", {days, limit});
+    if (!data) return {items: [], brand: null, feedUrl: null};
+    const items = data.results.map((u) => ({
+        id: u.id,
+        kind: u.kind,
+        heading: u.title.ne,
+        title: pick(u.title, locale)!,
+        name: tidyName(u.person.name),
+        gender: u.person.gender,
+        photo: u.person.photo,
+        photoFull: u.person.photo_full,
+        birth: u.person.birth,
+        death: u.person.death,
+        naming: u.naming,
+        date: showDate(u.date, locale) ?? "",
+        dateTime: u.date?.ad ?? null,
+        address: u.address,
+        tribute: u.text.tribute ?? [],
+        closing: u.text.closing ?? [],
+        signOffLabel: plain(u.text.sign_off_label),
+        signOff: plain(u.text.sign_off),
+        rite: u.rite,
+        url: u.url,
+    }));
+    const brand = {label: `डिजिटल ${data.brand.name ? `${data.brand.name} ` : ""}वंशावली`, domain: data.brand.domain, icon: data.brand.icon};
+    return {items, brand, feedUrl: data.feed_url};
+});
 
 /** Today in Banshabali's calendar, for labels like "वर्तमान २०८३". */
 export const getBanshabaliToday = cache(async (): Promise<{ad: string; bsYear: string} | null> => {

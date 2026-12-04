@@ -3,7 +3,7 @@
  * into Sanity: uploads every image/file and creates all documents.
  *
  *   npm run seed                      # into NEXT_PUBLIC_SANITY_DATASET (.env)
- *   npm run seed -- --dataset prod    # into another dataset
+ *   npm run seed -- --dataset production    # into another dataset
  *   npm run seed -- --dry-run         # build documents, upload nothing
  *   npm run seed -- --force           # overwrite documents that already exist
  *

@@ -1,12 +1,12 @@
 import type {Metadata} from "next";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import type {Locale} from "@/i18n/routing";
-import {getAlbums, getBanshawaliVersions, getFeaturedCommittee, getPage, getPeopleSettings, getPost, getPosts, getPublications, getSettings} from "@/lib/content";
+import {getAlbums, getBanshawaliVersions, getFamilyUpdates, getFeaturedCommittee, getPage, getPeopleSettings, getPost, getPosts, getPublications, getSettings} from "@/lib/content";
 import {localizedUrl, pageMetadata, SITE_URL} from "@/lib/seo";
 import {BANSHABALI_FORM_NOTICE} from "@/lib/navigation";
 import {Container, SectionHeader, ViewAllLink} from "@/components/page-shell";
 import {AlbumCard} from "@/components/cards";
-import {AboutSection, BanshabaliSection, CommitteeSection, DonateBand, LatestHero, NoticesAndActions} from "@/components/home/sections";
+import {AboutSection, BanshabaliSection, CommitteeSection, DonateBand, LatestHero, NoticesAndFamilyFeed} from "@/components/home/sections";
 
 type Props = {params: Promise<{locale: Locale}>};
 
@@ -14,7 +14,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     const {locale} = await params;
     const t = await getTranslations({locale, namespace: "metadata"});
     return {
-        ...pageMetadata({locale, path: "/", description: t("description")}),
+        ...pageMetadata({locale, path: "/", title: t("title"), description: t("description")}),
         // The home page uses the full site title, not the "%s | Kafle Samaaj" template
         title: {absolute: t("title")},
     };
@@ -28,7 +28,7 @@ export default async function HomePage({params}: Props) {
     setRequestLocale(locale);
     const t = await getTranslations();
 
-    const [settings, posts, notices, about, message, committee, publications, albums, form, versions] = await Promise.all([
+    const [settings, posts, notices, about, message, committee, publications, albums, form, versions, family] = await Promise.all([
         getSettings(locale),
         getPosts(locale, null, 24),
         getPosts(locale, "notice", 10),
@@ -39,6 +39,7 @@ export default async function HomePage({params}: Props) {
         getAlbums(locale),
         getPost("notice", BANSHABALI_FORM_NOTICE, locale),
         getBanshawaliVersions(locale),
+        getFamilyUpdates(locale),
     ]);
 
     // Each post appears once: the newest posts with a photo lead the hero, and the
@@ -66,7 +67,7 @@ export default async function HomePage({params}: Props) {
 
             <LatestHero posts={hero} locale={locale}/>
             <BanshabaliSection versions={versions} locale={locale} pdf={publications.find((p) => p.category === "banshawali")} formHref={form ? `/notices/${BANSHABALI_FORM_NOTICE}` : undefined}/>
-            <NoticesAndActions notices={noticeBoard} locale={locale}/>
+            <NoticesAndFamilyFeed notices={noticeBoard} family={family} locale={locale}/>
             <AboutSection about={about} message={message}/>
             <CommitteeSection committee={committee} count={(await getPeopleSettings()).homeCount}/>
 

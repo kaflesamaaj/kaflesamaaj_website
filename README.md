@@ -55,6 +55,34 @@ The theme switcher (header, sun/moon icon) offers Light, Dark and System. It rem
 - UI strings live in `messages/*.json`. Keys are type-checked, so a missing key is a TypeScript error.
 - Set `NEXT_PUBLIC_SITE_URL` to the real domain in production; all absolute URLs come from it.
 
+## Deploying to Vercel
+
+Framework preset: Next.js (defaults for build/output; Node 22+). Set these in **Project → Settings → Environment Variables** (the gitignored `.env.production` holds the production values, ready for Vercel's "Import .env"):
+
+| Variable | Production | Preview |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://<your domain>` | leave unset (falls back to the Vercel domain) |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | `dzr62s2p` | `dzr62s2p` |
+| `NEXT_PUBLIC_SANITY_DATASET` | `production` | `dev` |
+| `SANITY_REVALIDATE_SECRET` | `openssl rand -hex 32` | optional |
+| `BANSHABALI_API_URL` | `https://kafle.banshabali.com/api/public/v1` | same |
+| `BANSHABALI_CAST_ID` | `175` | `175` |
+| `BANSHABALI_API_KEY` | the real key for cast 175 (not `dev-key`) | same |
+| `CMS_USERS`, `CMS_SESSION_SECRET` | real values (secret ≥ 32 chars) | same |
+
+`SANITY_API_WRITE_TOKEN` is only for `npm run seed` on your machine; don't add it to Vercel.
+Preview deploys are automatically `noindex` (robots.txt and meta robots); only `VERCEL_ENV=production` is indexable.
+
+One-time, in sanity.io/manage:
+1. **API → CORS origins**: add the production URL (and `https://*.vercel.app` for previews) with **Allow credentials**.
+2. **API → Webhooks**: `https://<your domain>/api/revalidate`, dataset `production`, create/update/delete, projection `{_type}`, secret = `SANITY_REVALIDATE_SECRET`.
+
+Copying content from `dev` to `production` (replaces matching documents):
+
+```sh
+npx sanity dataset export dev dev.tar.gz && npx sanity dataset import dev.tar.gz production --replace
+```
+
 ## CMS (Sanity Studio at `/studio`)
 
 ### 1. Create the Sanity project (one time)
@@ -100,7 +128,17 @@ People, committees, posts and who holds them are **not** stored in Sanity. The [
 | Which committee the home page features, which posts feed `/members` and `/founders` | Sanity: Site settings → Committees & members | `/studio` |
 | English name, biography, public phone/email | Sanity: Person: website extras (optional, one per person) | `/studio` |
 
-Settings: `BANSHABALI_API_URL` (dev: `http://localhost:1020/api/public/v1`) and, in production, `BANSHABALI_API_KEY` (one of the instance's `PUBLIC_API_KEYS`; server requests send no `Origin`). Responses are cached for `BANSHABALI_CACHE_SECONDS` (300). The Studio pickers call the API through `/api/cms/banshabali/…`, which only answers signed-in CMS users and keeps the key on the server.
+Settings (all required):
+
+- `BANSHABALI_API_URL`: dev `http://localhost:1020/api/public/v1`, prod `https://kafle.banshabali.com/api/public/v1`.
+- `BANSHABALI_CAST_ID`: `175` (Kafle). Every API path is `/<cast id>/…`; an instance answers only its own cast.
+- `BANSHABALI_API_KEY`: the key issued for that cast. On the Banshabali side it is `PUBLIC_API_KEYS=175:<key>` (comma-separate several pairs to rotate). Local dev instances accept `dev-key`. There is no browser access to the API at all: calls are made from this server only.
+
+Responses are cached for `BANSHABALI_CACHE_SECONDS` (300). The Studio pickers call the API through `/api/cms/banshabali/…`, which only answers signed-in CMS users and keeps the key on the server.
+
+### Family feed (home page)
+
+Beside the notice board: recent deaths (श्रद्धाञ्जली) and births (शुभकामना) from the Banshabali `updates/` endpoint, last 60 days, in two tabs (`components/family`). Each tab is an auto-advancing carousel; the progress segments drive it, so it pauses on hover, focus, off screen and with reduced motion. Tapping a slide paints the Banshabali's printable A4 card in the browser (`paint.ts`, loaded on demand) and opens it to zoom, pan and save. The wording, including the address, comes from the Banshabali templates. In the dev database, `docker exec banshabali_web-web-1 python manage.py seed_feed_samples` adds sample deaths and births (`--undo` removes them).
 
 Pages:
 

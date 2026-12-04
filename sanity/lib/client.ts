@@ -30,6 +30,7 @@ export const client = isSanityConfigured
           useCdn: false,
           token: process.env.SANITY_API_READ_TOKEN || undefined,
           perspective: "published",
+          timeout: 15_000,
       })
     : null;
 

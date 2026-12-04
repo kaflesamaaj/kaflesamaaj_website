@@ -1,30 +1,32 @@
 import Image from "next/image";
 import {getTranslations} from "next-intl/server";
-import {ArrowRight, BookOpen, ChevronRight, FileText, Heart, Images, Network, Phone, Quote, Users, UsersRound} from "lucide-react";
+import {ArrowRight, FileText, Heart, Network, Quote} from "lucide-react";
 import {Link} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
 import {BANSHABALI_PAGE, BANSHABALI_URL} from "@/lib/navigation";
 import {cn} from "@/lib/utils";
 import {BanshawaliBook} from "@/components/banshawali-book";
-import type {BanshawaliVersion, Committee, Page, PostSummary, Publication, Settings} from "@/lib/content";
+import type {BanshawaliVersion, Committee, FamilyFeedData, Page, PostSummary, Publication, Settings} from "@/lib/content";
 import {formatDate} from "@/lib/dates";
 import {BanshawaliDownloads, type DownloadVersion} from "@/components/home/banshawali-downloads";
 import {Container, SectionHeader, ViewAllLink} from "@/components/page-shell";
 import {NoticeFeature, NoticeTile, PersonCard, POST_ROUTES, toneAt} from "@/components/cards";
 import {NewsHero, type NewsSlide} from "@/components/home/news-hero";
+import {FamilyFeed} from "@/components/home/family-feed";
 import {BankCard} from "@/components/bank-card";
 import {postHref} from "@/components/people";
 
 /*
  * Landing page, top to bottom:
  *   full-screen news hero → Banshabali feature (the main call to action,
- *   right under the fold) → notices + quick actions → about (editorial
+ *   right under the fold) → notices + family feed → about (editorial
  *   split) → committee → photos → donate.
  * Each post appears once: notices shown in the hero are left off the board.
- * Static (code): section copy, quick actions, decoration. From the CMS:
- * posts, about/president text, committee, publications, gallery, bank details.
- * Backgrounds are only used where they carry meaning (hero photo, quick-action
- * panel, Banshabali, Donate); everything else sits on the page colour.
+ * Static (code): section copy, decoration. From the CMS: posts, about/
+ * president text, committee, publications, gallery, bank details. From the
+ * Banshabali API: the family feed (deaths and births).
+ * Backgrounds are only used where they carry meaning (hero photo, family
+ * feed panel, Banshabali, Donate); everything else sits on the page colour.
  *
  * Type follows the scale in app/globals.css: h1 (the Banshabali feature) →
  * h2 (hero slide titles and every other section) → h3/title (long slide
@@ -60,16 +62,6 @@ export async function LatestHero({posts, locale}: {posts: PostSummary[]; locale:
     );
 }
 
-/** Each destination keeps its own flat colour, so the panel reads at a glance. */
-const QUICK = [
-    {key: "committees", href: "/committees", icon: Users, tone: "tone-sky"},
-    {key: "members", href: "/members", icon: UsersRound, tone: "tone-jade"},
-    {key: "publications", href: "/publications", icon: BookOpen, tone: "tone-marigold"},
-    {key: "gallery", href: "/gallery", icon: Images, tone: "tone-berry"},
-    {key: "contact", href: "/contact", icon: Phone, tone: "tone-leaf"},
-    {key: "donate", href: "/donate", icon: Heart, tone: "tone-vermilion"},
-] as const;
-
 /**
  * A short run of flat colour bars, after the five colours of the prayer flags
  * (blue, white → marigold here so it shows on white, red, green, yellow).
@@ -84,18 +76,20 @@ function FlagStrip({className}: {className?: string}) {
     );
 }
 
-/** Two columns: the notice board, and a panel of the most used destinations. */
-export async function NoticesAndActions({notices, locale}: {notices: PostSummary[]; locale: Locale}) {
+/** Two columns: the notice board, and the family feed (condolences and congratulations). */
+export async function NoticesAndFamilyFeed({notices, family, locale}: {notices: PostSummary[]; family: FamilyFeedData; locale: Locale}) {
     const t = await getTranslations();
+    // No births or deaths to show: the notice board takes the full width instead of leaving a blank column.
+    const hasFamily = family.items.length > 0;
     return (
         <Container className="grid items-start gap-16 py-20 md:py-28 lg:grid-cols-12 lg:gap-x-16">
-            <section aria-labelledby="notices" className="flex flex-col gap-8 lg:col-span-7">
+            <section aria-labelledby="notices" className={`flex flex-col gap-8 ${hasFamily ? "lg:col-span-7" : "lg:col-span-12"}`}>
                 <SectionHeader id="notices" title={t("home.latest_notices")} action={<ViewAllLink href="/notices">{t("home.view_all_notices")}</ViewAllLink>}/>
                 {notices.length > 0 ? (
                     <div className="flex flex-col gap-3">
                         <NoticeFeature post={notices[0]} locale={locale}/>
                         {notices.length > 1 && (
-                            <ul className="grid gap-3 sm:grid-cols-2">
+                            <ul className={`grid gap-3 sm:grid-cols-2 ${hasFamily ? "" : "lg:grid-cols-4"}`}>
                                 {notices.slice(1, 5).map((n, i) => (
                                     <li key={n.slug}>
                                         <NoticeTile post={n} locale={locale} tone={toneAt(i)}/>
@@ -109,25 +103,7 @@ export async function NoticesAndActions({notices, locale}: {notices: PostSummary
                 )}
             </section>
 
-            <nav aria-labelledby="quick-actions" className="rounded-[1.75rem] bg-surface p-5 md:p-7 lg:sticky lg:top-24 lg:col-span-5">
-                <h2 id="quick-actions" className="px-3 text-h3">{t("home.quick_actions")}</h2>
-                <ul className="mt-4 grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
-                    {QUICK.map(({key, href, icon: Icon, tone}) => (
-                        <li key={key}>
-                            <Link href={href} className={cn("group flex items-center gap-4 rounded-2xl p-3 hover:bg-background", tone)}>
-                                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-tone-soft text-tone-ink group-hover:bg-tone group-hover:text-tone-fg">
-                                    <Icon className="size-5" strokeWidth={1.75} aria-hidden/>
-                                </span>
-                                <span className="flex min-w-0 flex-1 flex-col">
-                                    <span className="text-body leading-(--lh-title) font-semibold group-hover:text-tone-ink">{t(`nav.${key}`)}</span>
-                                    <span className="text-small text-muted-foreground">{t(`home.quick_desc.${key}`)}</span>
-                                </span>
-                                <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden/>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </nav>
+            {hasFamily && <FamilyFeed data={family} locale={locale}/>}
         </Container>
     );
 }

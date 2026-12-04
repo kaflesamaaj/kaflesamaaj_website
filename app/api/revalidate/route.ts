@@ -5,7 +5,7 @@ import {parseBody} from "next-sanity/webhook";
 /**
  * Sanity webhook target. Configure at sanity.io/manage → API → Webhooks:
  *   URL:        https://<site>/api/revalidate
- *   Dataset:    the dataset this deploy reads (dev / prod)
+ *   Dataset:    the dataset this deploy reads (dev / production)
  *   Trigger on: create, update, delete
  *   Projection: {_type}
  *   Secret:     SANITY_REVALIDATE_SECRET

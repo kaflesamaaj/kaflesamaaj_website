@@ -46,7 +46,6 @@
         "hero_eyebrow": "The shared organisation of the Shandilya-gotra Kafle family",
         "hero_title": "Kafle Samaaj",
         "about_cta": "About us",
-        "quick_links": "Quick links",
         "latest_notices": "Latest notices",
         "latest_news": "Latest news",
         "view_all_notices": "All notices",
@@ -71,26 +70,33 @@
         "featured": "Latest news and updates",
         "slide_label": "{current} of {total}",
         "go_to_slide": "Go to slide {n}",
-        "quick_actions": "Quick links",
-        "quick_desc": {
-            "committees": "Central and district committees",
-            "members": "Search the member directory",
-            "publications": "Books, journals and documents",
-            "gallery": "Photos from our events",
-            "contact": "Phone, email and address",
-            "donate": "Support the Banshabali and our work"
-        },
         "latest_notice": "Latest notice",
         "read_notice": "Read the notice",
-        "banshabali_learn_more": "More about the Digital Banshabali"
-    },
-    "quick": {
-        "notices": "Notices",
-        "committees": "Committees",
-        "members": "Members",
-        "publications": "Publications",
-        "gallery": "Gallery",
-        "donate": "Donate"
+        "banshabali_learn_more": "More about the Digital Banshabali",
+        "family": {
+            "title": "Condolences & congratulations",
+            "view_all": "All updates in the Digital Banshabali",
+            "empty": "No deaths or births have been recorded recently.",
+            "mourning_day": "Day {day} of {span} of mourning",
+            "days_old": "{day} days old",
+            "previous": "Previous card",
+            "next": "Next card",
+            "open_image": "Open as an image to zoom and save",
+            "slide": "card",
+            "counter": "{current} of {total}",
+            "close": "Close",
+            "zoom_in": "Zoom in",
+            "zoom_out": "Zoom out",
+            "fit": "Fit to screen",
+            "save": "Save image",
+            "share": "Share",
+            "preparing": "Preparing the image…",
+            "failed": "The image could not be prepared.",
+            "condolences": "Condolences",
+            "congratulations": "Congratulations",
+            "born": "Born",
+            "naming": "Naming"
+        }
     },
     "pages": {
         "about": {
