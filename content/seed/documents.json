@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "kimbadanti",
+    "category": "folklore",
+    "title": {
+      "ne": "किम्बदन्ती",
+      "en": "King Dasarath Era"
+    },
+    "description": {
+      "ne": "वैदिक आर्य संस्कृतिका अनुयायी सनातन धर्मालम्बी सवर्णहरूका अनेकौं थरहरूमध्ये ‘काफ्ले’ थर पनि एक हो ।",
+      "en": "Among the Sanatan Dhama Valamrvi Savans of the Vedic Aryan culture, Madhya Kaf is also one of the surnames."
+    },
+    "cover": {
+      "url": "https://kaflesamaj.com/uploads/contents/1644215863_9345.jpeg"
+    },
+    "fileUrl": "https://kaflesamaj.com/uploads/contents/1644299586_6146.pdf",
+    "legacyUrl": "https://kaflesamaj.com/menu/kimbadanti"
+  },
+  {
+    "slug": "manis-eklai-mardaina",
+    "category": "inscription",
+    "title": {
+      "ne": "मानिस एक्लै मर्दैन !",
+      "en": "Man does not die alone!"
+    },
+    "description": {
+      "ne": "मानिस एक्लै मर्दैन ! ऊसँगसँगै मर्छ, उसको इतिहास ! उसको कथा, उसको अनुभूति !",
+      "en": "Man does not die alone! Die with him, his history! Her story, her experience!"
+    },
+    "cover": {
+      "url": "https://kaflesamaj.com/uploads/contents/1644296726_1279.jpeg"
+    },
+    "fileUrl": "https://kaflesamaj.com/uploads/contents/1644296726_2509.jpeg",
+    "legacyUrl": "https://kaflesamaj.com/menu/tamrapatrashilalekh"
+  },
+  {
+    "slug": "abhilekh-baisakh-jestha-2078",
+    "category": "archive",
+    "title": {
+      "ne": "अभिलेख बैसाख -जेष्ठ २०७८",
+      "en": "eAbhilekh April-June 2014"
+    },
+    "cover": {
+      "url": "https://kaflesamaj.com/uploads/contents/1644298419_3210.jpeg"
+    },
+    "fileUrl": "https://kaflesamaj.com/uploads/contents/1644298419_6916.pdf",
+    "legacyUrl": "https://kaflesamaj.com/menu/archives"
+  },
+  {
+    "slug": "bidhan",
+    "category": "constitution",
+    "title": {
+      "ne": "विधान",
+      "en": "Legislation"
+    },
+    "fileUrl": "https://kaflesamaj.com/uploads/publications/1644298584_6851.pdf",
+    "publishedAt": "2021-12-16T06:00:00.000Z",
+    "legacyUrl": "https://kaflesamaj.com/menu/publication"
+  },
+  {
+    "slug": "kafle-banshawali",
+    "category": "banshawali",
+    "title": {
+      "ne": "काफ्ले वंशावली",
+      "en": "Kafle Banshabali"
+    },
+    "fileUrl": "https://kaflesamaj.com/uploads/bangaswalis/1630223895_7749.pdf",
+    "legacyUrl": "https://kaflesamaj.com/menu/bangsawali"
+  }
+]

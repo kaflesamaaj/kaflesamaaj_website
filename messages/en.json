@@ -1,0 +1,394 @@
+{
+    "metadata": {
+        "site_name": "Kafle Samaaj",
+        "title": "Kafle Samaaj: the community of the Kafle family",
+        "description": "Official website of Kafle Samaaj: notices, news, committees, members, the Kafle Banshabali (genealogy), publications and the history of the Kafle surname.",
+        "keywords": "Kafle Samaj, Kafle Samaaj, Kafle Banshabali, Kafle surname, Shandilya gotra, Nepal genealogy"
+    },
+    "nav": {
+        "home": "Home",
+        "about_group": "About",
+        "organisation_group": "Organisation",
+        "about": "About us",
+        "introduction": "Gotra & pravar",
+        "history": "Our history",
+        "founders": "Founders",
+        "president_message": "President's message",
+        "updates_group": "Notices & news",
+        "resources_group": "Publications & gallery",
+        "notices": "Notices",
+        "news": "News",
+        "articles": "Articles",
+        "committees": "Committees",
+        "positions": "Positions",
+        "members": "Members",
+        "publications": "Publications",
+        "gallery": "Gallery",
+        "contact": "Contact",
+        "donate": "Donate",
+        "digital_banshabali": "Digital Banshabali",
+        "open_menu": "Open menu",
+        "close_menu": "Close menu",
+        "main_navigation": "Main navigation",
+        "breadcrumb": "Breadcrumb"
+    },
+    "language": {
+        "label": "Language",
+        "switch_to": "Change language"
+    },
+    "theme": {
+        "toggle": "Toggle colour theme",
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+    },
+    "home": {
+        "hero_eyebrow": "The shared organisation of the Shandilya-gotra Kafle family",
+        "hero_title": "Kafle Samaaj",
+        "about_cta": "About us",
+        "latest_notices": "Latest notices",
+        "latest_news": "Latest news",
+        "view_all_notices": "All notices",
+        "view_all_news": "All news",
+        "about_title": "About us",
+        "banshabali_title": "The Kafle Banshabali",
+        "banshabali_description": "Add your name to the Banshabali and discover your roots and ancestors. Preserve your history and that of your ancestors so future generations can know you.",
+        "open_digital_banshabali": "Open Digital Banshabali",
+        "download_banshabali": "Banshabali PDF",
+        "banshabali_versions": "All versions",
+        "latest_version": "Latest",
+        "banshabali_form": "Form for missing relatives",
+        "view_committee": "View the full committee",
+        "gallery_title": "Photos",
+        "view_gallery": "All albums",
+        "president_message": "President's message",
+        "donate_title": "Support the Samaaj",
+        "donate_description": "Your support helps collect the Banshabali, publish records and run the Samaaj's activities.",
+        "previous_slide": "Previous slide",
+        "next_slide": "Next slide",
+        "hero_subtitle": "Connecting Kafle families in Nepal and abroad, and preserving our Banshabali, history and traditions.",
+        "featured": "Latest news and updates",
+        "slide_label": "{current} of {total}",
+        "go_to_slide": "Go to slide {n}",
+        "latest_notice": "Latest notice",
+        "read_notice": "Read the notice",
+        "banshabali_learn_more": "More about the Digital Banshabali",
+        "family": {
+            "title": "Condolences & congratulations",
+            "view_all": "All updates in the Digital Banshabali",
+            "empty": "No deaths or births have been recorded recently.",
+            "mourning_day": "Day {day} of {span} of mourning",
+            "days_old": "{day} days old",
+            "previous": "Previous card",
+            "next": "Next card",
+            "open_image": "Open as an image to zoom and save",
+            "slide": "card",
+            "counter": "{current} of {total}",
+            "close": "Close",
+            "zoom_in": "Zoom in",
+            "zoom_out": "Zoom out",
+            "fit": "Fit to screen",
+            "save": "Save image",
+            "share": "Share",
+            "preparing": "Preparing the image…",
+            "failed": "The image could not be prepared.",
+            "condolences": "Condolences",
+            "congratulations": "Congratulations",
+            "born": "Born",
+            "naming": "Naming"
+        }
+    },
+    "pages": {
+        "about": {
+            "description": "An introduction to the Kafle surname and Kafle Samaaj."
+        },
+        "introduction": {
+            "description": "Gotra, pravar and the Kafle surname in Nepal."
+        },
+        "history": {
+            "description": "The origin and historical background of the Kafle surname."
+        },
+        "founders": {
+            "title": "Founders",
+            "description": "The founding members of Kafle Samaaj."
+        },
+        "notices": {
+            "title": "Notices",
+            "description": "Official notices from Kafle Samaaj, including elections and general meetings."
+        },
+        "news": {
+            "title": "News",
+            "description": "News from Kafle Samaaj committees and activities across the country."
+        },
+        "articles": {
+            "title": "Articles",
+            "description": "Articles and writings about the Kafle lineage and tradition."
+        },
+        "committees": {
+            "title": "Committees",
+            "description": "The central, provincial, district and local committees of Kafle Samaaj."
+        },
+        "members": {
+            "title": "Members",
+            "description": "Life members of Kafle Samaaj."
+        },
+        "publications": {
+            "title": "Publications & records",
+            "description": "The constitution, Banshabali, archives, folklore and inscriptions."
+        },
+        "gallery": {
+            "title": "Gallery",
+            "description": "Photos from anniversaries, tours and events."
+        },
+        "donate": {
+            "title": "Donate",
+            "description": "How to support Kafle Samaaj financially."
+        },
+        "contact": {
+            "title": "Contact",
+            "description": "Get in touch with Kafle Samaaj."
+        }
+    },
+    "posts": {
+        "published": "Published",
+        "by": "By",
+        "attachments": "Attachments",
+        "open": "Open",
+        "download": "Download",
+        "more": "Read more",
+        "related_notices": "Other notices",
+        "related_news": "More news",
+        "related_articles": "More articles",
+        "empty": "Nothing has been published yet."
+    },
+    "committees": {
+        "levels": {
+            "central": "Central Committee",
+            "provincial": "Provincial Committees",
+            "district": "District Committees",
+            "local": "Local Committees"
+        },
+        "members_count": "{count, plural, one {# office bearer} other {# office bearers}}",
+        "tenure": "Tenure",
+        "view": "View committee",
+        "leadership": "Leadership",
+        "all_members": "All office bearers",
+        "status_current": "Current {year}",
+        "status_past": "Former",
+        "search": "Search by name, post or committee",
+        "no_results": "No one matches \"{query}\".",
+        "empty_current": "No office bearers are listed yet.",
+        "empty_past": "No former office bearers are recorded yet.",
+        "open_committee": "Open committee",
+        "results": "{count, plural, one {{n} person} other {{n} people}}",
+        "tenure_range": "{start} to {end}",
+        "tenure_since": "Since {start}",
+        "tenure_until": "Until {end}",
+        "succeeded_by": "Succeeded by",
+        "clear": "Clear search"
+    },
+    "members": {
+        "search": "Search by name",
+        "count": "{count, plural, one {# member} other {# members}}",
+        "no_results": "No one matches \"{query}\".",
+        "founder": "Founder",
+        "phone": "Phone",
+        "email": "Email",
+        "bio": "Biography",
+        "join_title": "Want to become a member?",
+        "join_description": "Contact the central committee for membership details.",
+        "current_posts": "Current posts",
+        "former_posts": "Former posts",
+        "upcoming": "Upcoming",
+        "banshabali_id": "Banshabali ID",
+        "late": "Late",
+        "remarks": "Note",
+        "banshabali_cta": "Open full profile",
+        "banshabali_note": "Name, photo and posts come from the <link>Kafle Banshabali</link>.",
+        "no_posts": "No posts recorded.",
+        "post_history": "Post history",
+        "other_people": "Other office bearers"
+    },
+    "publications": {
+        "all": "All",
+        "categories": {
+            "constitution": "Constitution",
+            "banshawali": "Banshabali",
+            "archive": "Archives",
+            "folklore": "Folklore",
+            "inscription": "Inscriptions",
+            "smarika": "Smarika",
+            "gotriya": "Gotra discussion",
+            "other": "Other"
+        },
+        "open_pdf": "Open PDF",
+        "open_image": "Open image",
+        "open_file": "Open file"
+    },
+    "gallery": {
+        "photos": "{count, plural, one {# photo} other {# photos}}",
+        "close": "Close",
+        "previous": "Previous photo",
+        "next": "Next photo",
+        "photo_of": "{current} of {total}"
+    },
+    "donate": {
+        "intro": "You can deposit a donation directly into the Kafle Samaaj bank account below. After depositing, please contact us with a photo of the voucher so your contribution can be recorded.",
+        "bank": "Bank",
+        "branch": "Branch",
+        "account_name": "Account holder",
+        "account_number": "Account number",
+        "copy": "Copy",
+        "copied": "Copied",
+        "after_title": "After you deposit",
+        "after_description": "Send the voucher or a screenshot by email or phone."
+    },
+    "contact": {
+        "title": "Contact",
+        "phone": "Phone",
+        "email": "Email",
+        "address": "Address",
+        "facebook": "Facebook",
+        "call": "Call",
+        "write": "Write an email",
+        "show_in_maps": "Show on map"
+    },
+    "footer": {
+        "about_text": "The shared organisation uniting the Shandilya-gotra Kafle family and preserving its Banshabali, history and traditions.",
+        "explore": "Pages",
+        "organisation": "Organisation",
+        "facebook": "Kafle Samaaj on Facebook",
+        "rights": "All rights reserved."
+    },
+    "common": {
+        "files": "{count, plural, =0 {No files} one {# file} other {# files}}",
+        "read_more": "Read more",
+        "view_all": "View all",
+        "nepali_only": "This content is currently available in Nepali only.",
+        "back": "Back"
+    },
+    "not_found": {
+        "title": "Page not found",
+        "description": "The page you are looking for does not exist or has moved.",
+        "back_home": "Back to home"
+    },
+    "banshabali_page": {
+        "meta_title": "Digital Kafle Banshabali: the Kafle family tree online",
+        "meta_description": "Explore the family tree of the Shandilya-gotra Kafle family online. Find your ancestors and branch, add missing relatives and download the Kafle Banshabali PDF.",
+        "keywords": "Kafle Banshabali, Digital Banshabali, Kafle family tree, Kafle genealogy, Shandilya gotra, Kafle Samaaj, Banshawali PDF, Nepali genealogy",
+        "eyebrow": "A digital record by Kafle Samaaj",
+        "title": "The Digital Kafle Banshabali",
+        "lead": "Generations of the Kafle family tree, together in one place online. Find your ancestors, see where your branch fits, and add your name for the generations to come.",
+        "tree_alt": "The Digital Kafle Banshabali family tree, linking generations, couples and children",
+        "intro_title": "What is the Banshabali, and why digital?",
+        "intro_lead": "A Banshabali (वंशावली) is a family's record from one generation to the next: who descends from whom, where each branch separated and where the ancestors lived. Kafle Samaaj has collected the genealogy of the Shandilya-gotra Kafle family and published it as a book.",
+        "intro_body": "The Digital Banshabali brings that record online as a family tree that can be viewed, searched and kept up to date from anywhere. A printed book is published once; the Digital Banshabali grows with every new name.",
+        "highlights": [
+            {
+                "title": "Generations in one tree",
+                "body": "From the earliest ancestors to today, in a single tree."
+            },
+            {
+                "title": "Open anywhere",
+                "body": "On a phone or a computer, right in the browser."
+            },
+            {
+                "title": "Built together",
+                "body": "Missing relatives can be added through a form."
+            }
+        ],
+        "features_eyebrow": "What you can do",
+        "features_title": "In the Digital Banshabali you can",
+        "features": {
+            "tree": {
+                "title": "Explore the family tree",
+                "body": "Generations, couples and children are linked in one tree. Move up towards the ancestors or down to the descendants of anyone in it."
+            },
+            "ancestors": {
+                "title": "Trace your ancestors",
+                "body": "Search by name and follow your line back to your forebears."
+            },
+            "branch": {
+                "title": "Find your branch",
+                "body": "See which branch you, your relatives and distant kin belong to."
+            },
+            "add": {
+                "title": "Add missing relatives",
+                "body": "If you or your family are missing, fill in the form and send it to us."
+            },
+            "download": {
+                "title": "Download the PDF",
+                "body": "Download the printed Banshabali as a PDF at any time."
+            },
+            "preserve": {
+                "title": "For future generations",
+                "body": "Preserve your history and your ancestors' so your descendants will know you."
+            }
+        },
+        "steps_eyebrow": "How it works",
+        "steps_title": "Find your family in four steps",
+        "steps": [
+            {
+                "title": "Open the Digital Banshabali",
+                "body": "Go to kafle.banshabali.com; there is nothing to install."
+            },
+            {
+                "title": "Search for a name",
+                "body": "Start with your own name, your father's or your grandfather's."
+            },
+            {
+                "title": "Walk the tree",
+                "body": "Move up towards your ancestors and down to descendants to find your branch."
+            },
+            {
+                "title": "Add anyone missing",
+                "body": "If someone is missing, fill in the form and send it to Kafle Samaaj."
+            }
+        ],
+        "downloads_title": "Download the Banshabali",
+        "downloads_description": "Editions of the printed Kafle Banshabali, newest first.",
+        "download": "Download",
+        "faq_title": "Frequently asked questions",
+        "faq_description": "Anything else you would like to know? Ask Kafle Samaaj directly.",
+        "faq": [
+            {
+                "q": "What is the Kafle Banshabali?",
+                "a": "It is the generation-by-generation record of the Shandilya-gotra Kafle family, collected and published by Kafle Samaaj. The Digital Banshabali presents it online as a family tree."
+            },
+            {
+                "q": "How do I open the Digital Banshabali?",
+                "a": "Go to kafle.banshabali.com, or use the “Open Digital Banshabali” button on this page. It runs in the browser on both phones and computers."
+            },
+            {
+                "q": "My family or I are missing. What should I do?",
+                "a": "Fill in the “Form for missing relatives” and send it to Kafle Samaaj. The more generations you can name, the easier it is to place your family on the right branch."
+            },
+            {
+                "q": "Where can I get the Banshabali PDF?",
+                "a": "Download it from the downloads section on this page, or from the Publications page."
+            },
+            {
+                "q": "I found a mistake. What should I do?",
+                "a": "Let Kafle Samaaj know by phone or email; the details are on the Contact page."
+            }
+        ],
+        "cta_title": "Find your family today",
+        "cta_description": "Open the Digital Banshabali, or fill in the form to add missing names."
+    },
+    "positions": {
+        "title": "Positions",
+        "description": "Every post in Kafle Samaaj and everyone who has held it.",
+        "post_description": "Everyone who has held the post of {post}, on every committee, current and former.",
+        "status_all": "Full history",
+        "all_committees": "All committees",
+        "no_committee": "Outside committees",
+        "filter_committee": "Committee",
+        "only_this": "Only this one",
+        "search": "Search by name or committee",
+        "empty": "No one is recorded in this post for this view.",
+        "current_count": "{n} holding now",
+        "ever_count": "{n} ever held",
+        "vacant": "Vacant now",
+        "history_link": "Full history of this post"
+    }
+}

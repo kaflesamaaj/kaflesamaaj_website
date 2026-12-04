@@ -1,0 +1,180 @@
+[
+  {
+    "slug": "central-committee",
+    "level": "central",
+    "title": {
+      "ne": "केन्द्रीय समिति",
+      "en": "Central Committee"
+    },
+    "members": [
+      {
+        "person": "khyam-narayan-kafle",
+        "role": {
+          "ne": "अध्यक्ष",
+          "en": "President"
+        }
+      },
+      {
+        "person": "kamal-prasad-kafle-2",
+        "role": {
+          "ne": "निवर्तमान अध्यक्ष",
+          "en": "Immediate Past President"
+        }
+      },
+      {
+        "person": "deependra-kafle",
+        "role": {
+          "ne": "उपाध्यक्ष",
+          "en": "Vice-president"
+        }
+      },
+      {
+        "person": "damodar-kafle",
+        "role": {
+          "ne": "उपाध्यक्ष",
+          "en": "Vice-president"
+        }
+      },
+      {
+        "person": "deviprasad-sharma-kafle",
+        "role": {
+          "ne": "उपाध्यक्ष",
+          "en": "Vice-president"
+        }
+      },
+      {
+        "person": "ashok-kafle-2",
+        "role": {
+          "ne": "उपाध्यक्ष",
+          "en": "Vice-president"
+        }
+      },
+      {
+        "person": "krishna-prasad-kafle",
+        "role": {
+          "ne": "उपाध्यक्ष",
+          "en": "Vice-president"
+        }
+      },
+      {
+        "person": "raju-prasad-kafle",
+        "role": {
+          "ne": "उपाध्यक्ष",
+          "en": "Vice-president"
+        }
+      },
+      {
+        "person": "toyanath-kafle",
+        "role": {
+          "ne": "उपाध्यक्ष",
+          "en": "Vice-president"
+        }
+      },
+      {
+        "person": "padamraj-kafle",
+        "role": {
+          "ne": "उपाध्यक्ष",
+          "en": "Vice-president"
+        }
+      },
+      {
+        "person": "durgadevi-khanal-kafle",
+        "role": {
+          "ne": "म.उपाध्यक्ष"
+        }
+      },
+      {
+        "person": "dilliram-kafle",
+        "role": {
+          "ne": "महासचिव",
+          "en": "Secretary General"
+        }
+      },
+      {
+        "person": "gopal-kafle",
+        "role": {
+          "ne": "सचिव",
+          "en": "Secretary"
+        }
+      },
+      {
+        "person": "arjun-kafle",
+        "role": {
+          "ne": "कोषाध्यक्ष",
+          "en": "Treasurer"
+        }
+      },
+      {
+        "person": "bhupraj-kafle",
+        "role": {
+          "ne": "कोषाध्यक्ष",
+          "en": "Treasurer"
+        }
+      },
+      {
+        "person": "mukund-prasad-kafle-2",
+        "role": {
+          "ne": "सदस्य",
+          "en": "Member"
+        }
+      },
+      {
+        "person": "devlal-kafle-2",
+        "role": {
+          "ne": "सदस्य",
+          "en": "Member"
+        }
+      },
+      {
+        "person": "rajendra-kafle-2",
+        "role": {
+          "ne": "सदस्य",
+          "en": "Member"
+        }
+      },
+      {
+        "person": "durga-prasad-kafle-2",
+        "role": {
+          "ne": "सदस्य",
+          "en": "Member"
+        }
+      },
+      {
+        "person": "gyan-kumari-kafle",
+        "role": {
+          "ne": "सदस्य",
+          "en": "Member"
+        }
+      }
+    ],
+    "legacyUrl": "https://kaflesamaj.com/menu/central-committee"
+  },
+  {
+    "slug": "district-committee",
+    "level": "district",
+    "title": {
+      "ne": "जिल्ला समिति",
+      "en": "District Committee"
+    },
+    "members": [
+      {
+        "person": "gopal-prashad-kafle"
+      }
+    ],
+    "legacyUrl": "https://kaflesamaj.com/menu/district-committee"
+  },
+  {
+    "slug": "local-committee",
+    "level": "local",
+    "title": {
+      "ne": "स्थानीय समिति",
+      "en": "Local Committee"
+    },
+    "members": [
+      {
+        "person": "devi-prashad-kafle"
+      }
+    ],
+    "legacyUrl": "https://kaflesamaj.com/menu/local-committee"
+  }
+]

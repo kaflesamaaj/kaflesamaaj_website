@@ -1,0 +1,817 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by the `.dark` class that next-themes puts on <html>. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────
+ *  THEME TOKENS
+ *  Flat design: surfaces are separated by tone (background → surface →
+ *  surface-strong), not by borders or shadows. Change the colours of the
+ *  whole site here. Every token has a light value (:root) and a dark value
+ *  (.dark); Tailwind utilities are generated from them in `@theme inline`.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+:root {
+    --radius: 0.875rem;
+
+    /*
+     * Palette shared with the Digital Banshawali app (kafle.banshabali.com):
+     * primary #9747FF, blue accent from its --color_5 / --color_2, and its
+     * cool #f2f6fc page tone for the surfaces.
+     */
+    --background: #ffffff;
+    --foreground: #0f172a;
+
+    /* Tonal surfaces used instead of bordered cards */
+    --surface: #f2f6fc;
+    --surface-strong: #e6ecf6;
+
+    --card: #f2f6fc;
+    --card-foreground: #0f172a;
+
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+
+    /* Brand: purple. White text on it is 4.5:1 (AA). */
+    --primary: #9747ff;
+    --primary-foreground: #ffffff;
+    /* Fill for solid primary surfaces (bg-primary, bg-tone): always takes white text. */
+    --primary-solid: #9747ff;
+    --primary-soft: #f1e8ff;
+    --primary-soft-foreground: #5b21b6;
+
+    --secondary: #e6ecf6;
+    --secondary-foreground: #1e293b;
+
+    --muted: #f2f6fc;
+    --muted-foreground: #5b6474;
+
+    --accent: #e6ecf6;
+    --accent-foreground: #1e293b;
+
+    /* Blue counter-accent (app --color_5, deepened for text; --color_2 as the fill) */
+    --cool: #1373cc;
+    --cool-soft: #bfd3f8;
+    --cool-soft-foreground: #0f3d7a;
+
+    --destructive: #c62828;
+    --destructive-foreground: #ffffff;
+
+    --border: #e1e7f1;
+    --input: #e6ecf6;
+    --ring: #9747ff;
+
+    --overlay: rgb(10 16 32 / 0.6);
+
+    --brand-from: #9747ff;
+    --brand-to: #4c1d95;
+
+    /*
+     * Flat accent palette. Purple stays the brand; these give each part of
+     * the page its own colour so it is not all one hue. Each has a solid fill,
+     * the text colour that goes on that fill (fg), a soft tint for surfaces and
+     * the ink to use on that tint (all AA). Pick one per element with the
+     * `tone-*` utilities, then colour its parts with bg-tone / bg-tone-soft /
+     * text-tone-ink / text-tone-fg.
+     */
+    --marigold: #f5a524;
+    --marigold-fg: #3d2400;
+    --marigold-soft: #fff1d6;
+    --marigold-ink: #8a4b00;
+
+    --vermilion: #d6362f;
+    --vermilion-fg: #ffffff;
+    --vermilion-soft: #ffe7e4;
+    --vermilion-ink: #a3241d;
+
+    --jade: #0d7f73;
+    --jade-fg: #ffffff;
+    --jade-soft: #d9f4ef;
+    --jade-ink: #0b5e56;
+
+    --leaf: #26803a;
+    --leaf-fg: #ffffff;
+    --leaf-soft: #e2f5e5;
+    --leaf-ink: #1f6b2e;
+
+    --sky: #1373cc;
+    --sky-fg: #ffffff;
+    --sky-soft: #e1edfb;
+    --sky-ink: #0f3d7a;
+
+    --berry: #c2266f;
+    --berry-fg: #ffffff;
+    --berry-soft: #fce6f0;
+    --berry-ink: #9d174d;
+
+    /* Default tone: the brand purple */
+    --tone-solid: var(--primary);
+    --tone-fill: var(--primary-solid);
+    --tone-fg: var(--primary-foreground);
+    --tone-soft: var(--primary-soft);
+    --tone-ink: var(--primary-soft-foreground);
+}
+
+.dark {
+    /*
+     * Soft dark: a charcoal base with a faint violet cast (not black), evenly
+     * spaced surface steps (background → surface → surface-strong ≈ 1.13 → 1.22
+     * contrast) and an off-white for text (~13.6:1, not a harsh ~17:1).
+     * The purple is lifted to #b48aff so it reads on dark; buttons on it use
+     * dark text. Flat: no gradients in dark mode.
+     */
+    --background: #1a181d;
+    --foreground: #e4e1ea;
+
+    --surface: #25232a;
+    --surface-strong: #34313a;
+
+    --card: #25232a;
+    --card-foreground: #e4e1ea;
+
+    --popover: #2c2a31;
+    --popover-foreground: #e4e1ea;
+
+    --primary: #b48aff;
+    /* Solid primary fills keep white labels in dark mode too: --primary stays the
+       light lilac for text/links on dark surfaces, fills use the deeper --primary-solid
+       (white on #8a3ffc ≈ 5:1, AA). */
+    --primary-foreground: #ffffff;
+    --primary-solid: #8a3ffc;
+    --primary-soft: #3a2a57;
+    --primary-soft-foreground: #d9c2ff;
+
+    --secondary: #34313a;
+    --secondary-foreground: #e4e1ea;
+
+    --muted: #25232a;
+    --muted-foreground: #a7a2b1;
+
+    --accent: #37343d;
+    --accent-foreground: #e4e1ea;
+
+    --cool: #6aa8e6;
+    --cool-soft: #24324a;
+    --cool-soft-foreground: #cfdcff;
+
+    --destructive: #e57373;
+    --destructive-foreground: #1a181d;
+
+    --border: #3d3a44;
+    --input: #34313a;
+    --ring: #b48aff;
+
+    --overlay: rgb(8 6 12 / 0.7);
+
+    --brand-from: #3b2566;
+    --brand-to: #3b2566;
+
+    --marigold: #f5b452;
+    --marigold-fg: #1a181d;
+    --marigold-soft: #3a2e1a;
+    --marigold-ink: #f8d49a;
+
+    --vermilion: #f2777a;
+    --vermilion-fg: #1a181d;
+    --vermilion-soft: #3d2224;
+    --vermilion-ink: #ffc0bd;
+
+    --jade: #3cc6b4;
+    --jade-fg: #1a181d;
+    --jade-soft: #183531;
+    --jade-ink: #a6eadf;
+
+    --leaf: #5cc274;
+    --leaf-fg: #1a181d;
+    --leaf-soft: #1d3323;
+    --leaf-ink: #b5e8c0;
+
+    --sky: #6aa8e6;
+    --sky-fg: #1a181d;
+    --sky-soft: #1f2f47;
+    --sky-ink: #cfdcff;
+
+    --berry: #f472b6;
+    --berry-fg: #1a181d;
+    --berry-soft: #3b2030;
+    --berry-ink: #fbc4e0;
+}
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────
+ *  TYPE SCALE
+ *  One scale for the whole site (≈ major third, 1.25, on a 17px body).
+ *  Use the semantic utilities, never arbitrary sizes:
+ *
+ *    text-display  hero title only                         48 → 80px  800
+ *    text-h1       page titles                             36 → 56px  700
+ *    text-h2       section titles                          28 → 38px  700
+ *    text-h3       featured card titles, sub-sections      22 → 26px  700
+ *    text-lead     intro paragraphs under a title          18 → 21px  400
+ *    text-title    card / list item titles                 19px       600
+ *    text-body     running text (the body default)         17px       400
+ *    text-small    secondary text, UI labels, nav          15px
+ *    text-meta     dates, counts, captions (the floor)     14px
+ *    text-eyebrow  small label above a title               14px       600
+ *
+ *  Weights: 400 text · 500 UI emphasis · 600 titles · 700 headings ·
+ *  800 display only. Nothing smaller than 14px: Devanagari vowel signs
+ *  become unreadable below that.
+ *
+ *  Line-height and letter-spacing depend on the script. Devanagari needs
+ *  room above and below the line for vowel signs (ि ी ु ू ृ ँ) and must never
+ *  be tracked tighter (it breaks the headstroke), so Nepali text gets looser
+ *  leading and zero tracking. The variables follow the nearest `lang`
+ *  attribute, so an English article inside the Nepali site still sets right.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+html,
+[lang|="en"] {
+    --lh-display: 1.02;
+    --lh-h1: 1.1;
+    --lh-h2: 1.15;
+    --lh-h3: 1.25;
+    --lh-title: 1.35;
+    --lh-lead: 1.55;
+    --lh-body: 1.65;
+    --lh-small: 1.5;
+
+    --ls-display: -0.035em;
+    --ls-h1: -0.03em;
+    --ls-h2: -0.022em;
+    --ls-h3: -0.015em;
+    --ls-title: -0.008em;
+    --ls-eyebrow: 0.06em;
+    --eyebrow-case: uppercase;
+}
+
+[lang|="ne"] {
+    --lh-display: 1.18;
+    --lh-h1: 1.28;
+    --lh-h2: 1.32;
+    --lh-h3: 1.42;
+    --lh-title: 1.5;
+    --lh-lead: 1.7;
+    --lh-body: 1.8;
+    --lh-small: 1.6;
+
+    --ls-display: 0;
+    --ls-h1: 0;
+    --ls-h2: 0;
+    --ls-h3: 0;
+    --ls-title: 0;
+    --ls-eyebrow: 0;
+    --eyebrow-case: none;
+}
+
+@theme inline {
+    --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+
+    --text-display: clamp(3rem, 2rem + 3.6vw, 5rem);
+    --text-display--line-height: var(--lh-display);
+    --text-display--letter-spacing: var(--ls-display);
+    --text-display--font-weight: 800;
+
+    --text-h1: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
+    --text-h1--line-height: var(--lh-h1);
+    --text-h1--letter-spacing: var(--ls-h1);
+    --text-h1--font-weight: 700;
+
+    --text-h2: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+    --text-h2--line-height: var(--lh-h2);
+    --text-h2--letter-spacing: var(--ls-h2);
+    --text-h2--font-weight: 700;
+
+    --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    --text-h3--line-height: var(--lh-h3);
+    --text-h3--letter-spacing: var(--ls-h3);
+    --text-h3--font-weight: 700;
+
+    --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+    --text-lead--line-height: var(--lh-lead);
+
+    --text-title: 1.1875rem;
+    --text-title--line-height: var(--lh-title);
+    --text-title--letter-spacing: var(--ls-title);
+    --text-title--font-weight: 600;
+
+    --text-body: 1.0625rem;
+    --text-body--line-height: var(--lh-body);
+
+    --text-small: 0.9375rem;
+    --text-small--line-height: var(--lh-small);
+
+    --text-meta: 0.875rem;
+    --text-meta--line-height: var(--lh-small);
+
+    --text-eyebrow: 0.875rem;
+    --text-eyebrow--line-height: 1.4;
+    --text-eyebrow--letter-spacing: var(--ls-eyebrow);
+    --text-eyebrow--font-weight: 600;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-surface: var(--surface);
+    --color-surface-strong: var(--surface-strong);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    /* bg-primary / bg-tone resolve here first (Tailwind's --background-color-* namespace),
+       so fills use the solid shade while text-primary / text-tone keep the light one. */
+    --background-color-primary: var(--primary-solid);
+    --background-color-tone: var(--tone-fill);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-soft: var(--primary-soft);
+    --color-primary-soft-foreground: var(--primary-soft-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-cool: var(--cool);
+    --color-cool-soft: var(--cool-soft);
+    --color-cool-soft-foreground: var(--cool-soft-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-overlay: var(--overlay);
+
+    /* The current tone, set by a tone-* utility on the element or an ancestor */
+    --color-tone: var(--tone-solid);
+    --color-tone-fg: var(--tone-fg);
+    --color-tone-soft: var(--tone-soft);
+    --color-tone-ink: var(--tone-ink);
+
+    --radius-sm: calc(var(--radius) - 6px);
+    --radius-md: calc(var(--radius) - 4px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --radius-2xl: calc(var(--radius) + 10px);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        color-scheme: light;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        font-size: var(--text-body);
+        line-height: var(--lh-body);
+        text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    /*
+     * No motion anywhere: every interaction is an instant state change.
+     * This also neutralises animation utilities that third-party
+     * components (Radix, Embla …) may add. The one exception is an element
+     * marked `data-motion`: the home carousels' progress fill and glide, the
+     * diyo's glow and the image viewer's spinner, all of which honour
+     * prefers-reduced-motion themselves.
+     */
+    *:not([data-motion]),
+    *:not([data-motion])::before,
+    *:not([data-motion])::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    * {
+        scroll-behavior: auto !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-motion] {
+            transition: none !important;
+        }
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-ring;
+    }
+}
+
+/* Small label above a title. Uppercase + tracked in Latin script only (Devanagari has no case). */
+@utility eyebrow {
+    font-size: var(--text-eyebrow);
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: var(--eyebrow-case);
+    color: var(--primary);
+}
+
+/* Accent tones (see the palette in :root). */
+@utility tone-marigold {
+    --tone-solid: var(--marigold);
+    --tone-fill: var(--marigold);
+    --tone-fg: var(--marigold-fg);
+    --tone-soft: var(--marigold-soft);
+    --tone-ink: var(--marigold-ink);
+}
+
+@utility tone-vermilion {
+    --tone-solid: var(--vermilion);
+    --tone-fill: var(--vermilion);
+    --tone-fg: var(--vermilion-fg);
+    --tone-soft: var(--vermilion-soft);
+    --tone-ink: var(--vermilion-ink);
+}
+
+@utility tone-jade {
+    --tone-solid: var(--jade);
+    --tone-fill: var(--jade);
+    --tone-fg: var(--jade-fg);
+    --tone-soft: var(--jade-soft);
+    --tone-ink: var(--jade-ink);
+}
+
+@utility tone-leaf {
+    --tone-solid: var(--leaf);
+    --tone-fill: var(--leaf);
+    --tone-fg: var(--leaf-fg);
+    --tone-soft: var(--leaf-soft);
+    --tone-ink: var(--leaf-ink);
+}
+
+@utility tone-sky {
+    --tone-solid: var(--sky);
+    --tone-fill: var(--sky);
+    --tone-fg: var(--sky-fg);
+    --tone-soft: var(--sky-soft);
+    --tone-ink: var(--sky-ink);
+}
+
+@utility tone-berry {
+    --tone-solid: var(--berry);
+    --tone-fill: var(--berry);
+    --tone-fg: var(--berry-fg);
+    --tone-soft: var(--berry-soft);
+    --tone-ink: var(--berry-ink);
+}
+
+@utility tone-primary {
+    --tone-solid: var(--primary);
+    --tone-fill: var(--primary-solid);
+    --tone-fg: var(--primary-foreground);
+    --tone-soft: var(--primary-soft);
+    --tone-ink: var(--primary-soft-foreground);
+}
+
+/*
+ * Gradients. Used sparingly, only where a surface carries meaning:
+ * the hero / page-header wash, the Banshabali feature and the Donate CTA.
+ * Light mode only: in dark mode every one of them resolves to a flat tone.
+ */
+@utility bg-wash {
+    background:
+        radial-gradient(60rem 28rem at 0% 0%, color-mix(in oklab, var(--primary) 13%, transparent), transparent 70%),
+        radial-gradient(44rem 24rem at 100% 0%, color-mix(in oklab, var(--cool) 10%, transparent), transparent 70%);
+
+    &:where(.dark, .dark *) {
+        background: none;
+    }
+}
+
+@utility bg-brand {
+    background: linear-gradient(125deg, var(--brand-from), var(--brand-to));
+
+    &:where(.dark, .dark *) {
+        background: var(--brand-from);
+    }
+}
+
+@utility bg-tint {
+    background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 14%, var(--background)), color-mix(in oklab, var(--cool) 6%, var(--background)));
+
+    &:where(.dark, .dark *) {
+        background: var(--surface);
+    }
+}
+
+@utility bg-icon {
+    background: linear-gradient(140deg, color-mix(in oklab, var(--primary) 16%, var(--background)), color-mix(in oklab, var(--cool) 10%, var(--background)));
+
+    &:where(.dark, .dark *) {
+        background: var(--surface-strong);
+    }
+}
+
+/*
+ * Standing 3D book (components/banshawali-book.tsx).
+ * --w is the cover width; height follows the cover art (800 × 1132) and
+ * --d is the thickness. Seen slightly from above and from the spine side.
+ */
+@layer components {
+    .book3d-scene {
+        --w: 11.25rem;
+        --h: calc(var(--w) * 1.415);
+        --d: calc(var(--w) * 0.17);
+        position: relative;
+        display: block;
+        width: calc(var(--w) + 3rem);
+        padding: 0.75rem 1rem 1.5rem 1.75rem;
+        perspective: 1400px;
+        perspective-origin: 50% -30%;
+    }
+
+    @media (min-width: 768px) {
+        .book3d-scene {
+            --w: 13.5rem;
+        }
+    }
+
+    .book3d {
+        position: relative;
+        display: block;
+        width: var(--w);
+        height: var(--h);
+        transform-style: preserve-3d;
+        transform: rotateX(-9deg) rotateY(28deg);
+    }
+
+    .book3d-face {
+        position: absolute;
+        display: block;
+        backface-visibility: hidden;
+    }
+
+    .book3d-front {
+        inset: 0;
+        overflow: hidden;
+        border-radius: 2px 5px 5px 2px;
+        background: #2b1608;
+        transform: translateZ(calc(var(--d) / 2));
+        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+    }
+
+    /* Hinge crease near the spine plus a faint sheen across the cover */
+    .book3d-gloss {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgb(0 0 0 / 0.45) 0, rgb(255 255 255 / 0.22) 2.5%, rgb(0 0 0 / 0.12) 5%, transparent 9%, transparent 70%, rgb(255 255 255 / 0.08) 100%);
+    }
+
+    .book3d-back {
+        inset: 0;
+        border-radius: 5px 2px 2px 5px;
+        background: #24130a;
+        transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+    }
+
+    .book3d-spine {
+        top: 0;
+        left: calc((var(--w) - var(--d)) / 2);
+        width: var(--d);
+        height: var(--h);
+        display: grid;
+        place-items: center;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #1f1007, #4a2a12 45%, #3a200d 70%, #1f1007);
+        transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+    }
+
+    .book3d-spine-title {
+        writing-mode: vertical-rl;
+        font-size: calc(var(--d) * 0.5);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        color: #e9c37f;
+    }
+
+    .book3d-pages {
+        top: 3px;
+        left: calc((var(--w) - var(--d)) / 2);
+        width: var(--d);
+        height: calc(var(--h) - 6px);
+        background: repeating-linear-gradient(90deg, #f4ecdc 0 1px, #ddd0b6 1px 2px);
+        transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));
+    }
+
+    .book3d-top {
+        top: calc((var(--h) - var(--d)) / 2);
+        left: 0;
+        width: calc(var(--w) - 3px);
+        height: var(--d);
+        background: repeating-linear-gradient(180deg, #f6efe1 0 1px, #d9cbb0 1px 2px);
+        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+        transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 2px));
+    }
+
+    /*
+     * Cast shadow: a plane lying on the floor at the book's base, inside the
+     * 3D scene so it stays attached to the book at any size. Light falls from
+     * the upper left and front, so the shadow stretches back and to the right.
+     * Built from static gradients only (no filter: blur, no animation) so it is
+     * painted once and cheap on phones.
+     *
+     * The plane's front edge sits var(--m) in front of the cover; every size is
+     * a multiple of --w, so the percentages below stay true at any book size:
+     *   cover front edge  ≈ 88% from the top of the plane
+     *   footprint centre  ≈ 83%
+     *   far end of shadow ≈  2%
+     * Every gradient fades to transparent before it reaches the plane's edges,
+     * so no edge of the plane ever shows as a hard line.
+     */
+    .book3d-shadow {
+        --m: calc(var(--w) * 0.2);
+        --sl: calc(var(--h) * 1.2);
+        --ink: 40 20 6;
+        position: absolute;
+        left: calc(var(--w) * -0.15);
+        top: calc(var(--h) - var(--sl));
+        width: calc(var(--w) * 1.4);
+        height: var(--sl);
+        transform-origin: 50% 100%;
+        transform: translateZ(calc(var(--d) / 2 + var(--m))) rotateX(90deg) skewX(-48deg);
+        pointer-events: none;
+        /* Long cast shadow: darkest at the base, thinning out with distance. */
+        background: radial-gradient(ellipse 50% 82% at 46% 84%, rgb(var(--ink) / 0.45), rgb(var(--ink) / 0.22) 25%, rgb(var(--ink) / 0.08) 58%, transparent);
+        /* Cast shadow does not reach in front of the cover: fade it out there. */
+        -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 12%);
+        mask-image: linear-gradient(to top, transparent 4%, #000 12%);
+    }
+
+    /* Contact shadow: where the book actually touches the floor, so it sits on it. */
+    .book3d-shadow::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 40% 7% at 46% 88%, rgb(var(--ink) / 0.7), rgb(var(--ink) / 0.3) 50%, transparent),
+            radial-gradient(ellipse 48% 15% at 46% 84%, rgb(var(--ink) / 0.45), rgb(var(--ink) / 0.15) 55%, transparent);
+    }
+
+    :where(.dark) .book3d-shadow {
+        --ink: 0 0 0;
+    }
+
+    :where(.dark) .book3d-top {
+        background: repeating-linear-gradient(180deg, #cfc6b4 0 1px, #a99c84 1px 2px);
+    }
+}
+
+/*
+ * Home hero overlay (components/home/news-hero.tsx). --tone is a colour taken
+ * from the slide's own photo (lib/colors.ts), so the gradient reads as part
+ * of the image. Three layers: a scrim at the top for the header, a wash from
+ * the bottom that the controls sit on, and a wash from the left behind the
+ * text. On narrow screens the text spans the width, so the bottom wash rises
+ * higher instead of the side one.
+ */
+@layer components {
+    /*
+     * Kept to the edges that carry UI; the middle of the photo stays clear.
+     *   top strip + top-right corner → header menu, CTAs, language and theme
+     *   bottom + left               → slide text and controls
+     */
+    /* Small screens: the text sits below the photo, so no scrim. Instead the photo
+       itself fades out at the top and bottom (a mask, not a painted tone), melting
+       into the tone and the soft glow behind it without a seam. */
+    .hero-scrim {
+        background: none;
+    }
+    .hero-photo {
+        mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 68%, transparent 100%);
+    }
+    @media (min-width: 768px) {
+        .hero-photo {
+            mask-image: none;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .hero-scrim {
+            background:
+                radial-gradient(60% 65% at 100% 0%, color-mix(in oklab, var(--tone) 92%, transparent), color-mix(in oklab, var(--tone) 60%, transparent) 30%, color-mix(in oklab, var(--tone) 20%, transparent) 55%, transparent 75%),
+                linear-gradient(180deg, color-mix(in oklab, var(--tone) 75%, transparent), transparent 20%),
+                linear-gradient(0deg, var(--tone) 0%, color-mix(in oklab, var(--tone) 60%, transparent) 14%, transparent 36%),
+                linear-gradient(90deg, color-mix(in oklab, var(--tone) 92%, transparent) 0%, color-mix(in oklab, var(--tone) 70%, transparent) 22%, color-mix(in oklab, var(--tone) 20%, transparent) 42%, transparent 56%);
+        }
+    }
+}
+
+/* Rich text rendered from Sanity / the migrated content */
+@layer components {
+    .prose-content {
+        @apply max-w-[68ch] text-body text-foreground/90;
+    }
+
+    /* Long reading: a little more air than UI text */
+    .prose-content p,
+    .prose-content li {
+        line-height: calc(var(--lh-body) + 0.1);
+    }
+
+    .prose-content > :first-child {
+        @apply mt-0;
+    }
+
+    .prose-content h2 {
+        @apply mt-12 mb-4 text-h3 text-foreground;
+    }
+
+    .prose-content h3 {
+        @apply mt-9 mb-3 text-title text-foreground;
+    }
+
+    .prose-content p {
+        @apply my-4 whitespace-pre-line;
+    }
+
+    .prose-content ul {
+        @apply my-4 ml-6 list-disc;
+    }
+
+    .prose-content ol {
+        @apply my-4 ml-6 list-decimal;
+    }
+
+    .prose-content li {
+        @apply my-1.5;
+    }
+
+    /* No italic: a synthetic slant distorts Devanagari. A rule marks the quote instead. */
+    .prose-content blockquote {
+        @apply my-8 border-l-2 border-primary/40 pl-6 text-lead text-foreground/80;
+    }
+
+    .prose-content a {
+        @apply font-medium text-primary underline underline-offset-4;
+    }
+
+    .prose-content strong {
+        @apply font-semibold text-foreground;
+    }
+
+    .prose-content figure {
+        @apply my-8;
+    }
+}
+
+/* The Banshabali print's serif (lib/fonts.ts), for the family slides. */
+@utility font-serif-deva {
+    font-family: var(--font-noto-serif-devanagari), var(--font-mukta), serif;
+}
+
+/*
+ * Home carousels (news hero, family feed): the active progress bar fills over
+ * the slide's time and its animationend advances the carousel, so pausing the
+ * animation pauses the carousel too (lib/use-carousel-hold.ts). Without
+ * motion there is no fill and no autoplay.
+ */
+@keyframes carousel-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* The fill inside a progress bar: data-state="run" (filling now), "done" (passed) or absent (to come). */
+.carousel-fill {
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.carousel-fill[data-state="done"] {
+    transform: none;
+}
+.carousel-fill[data-state="run"] {
+    animation: carousel-progress var(--slide, 7s) linear forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    .carousel-fill[data-state="run"] {
+        animation: none;
+        transform: none;
+    }
+}
+
+/* The diyo's glow on a mourning slide, as the Banshabali's memorial-glow. */
+@keyframes memorial-glow {
+    0%, 100% { opacity: 0.65; scale: 0.95; }
+    50% { opacity: 1; scale: 1.05; }
+}

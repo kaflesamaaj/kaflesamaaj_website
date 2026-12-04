@@ -1,0 +1,35 @@
+{
+  "title": {
+    "ne": "काफ्ले समाज",
+    "en": "Kafle Samaj"
+  },
+  "description": {
+    "ne": "वैदिक आर्य संस्कृतिका अनुयायी सनातन धर्मालम्बी सवर्णहरूका अनेकौं थरहरूमध्ये ‘काफ्ले’ थर पनि एक हो । वैदिक आर्यमूलका शाण्डिल्य गोत्री ब्राह्मणहरूले नेपाल सरहदभित्र प्रवेश गरेपछि आर्जन गरेका थरहरूमध्ये ‘काफ्ले’ थर पनि एउटा हो ।",
+    "en": "Kafle is one of the many surnames of the Sanatan Dharma followers of the Vedic Aryan culture, held by Brahmins of the Vedic Aryan Shandilya gotra who adopted it after settling within the borders of Nepal. Kafle Samaj brings the Kafle community together to preserve its shared heritage, history and genealogy."
+  },
+  "email": "info@kaflesamaj.com",
+  "phones": [
+    "9856031560",
+    "9802023566"
+  ],
+  "address": {
+    "ne": "काठमाडौं, नेपाल",
+    "en": "Kathmandu, Nepal"
+  },
+  "facebookUrl": "https://www.facebook.com/profile.php?id=100076723239393",
+  "bank": {
+    "bankName": {
+      "ne": "राष्ट्रिय वाणिज्य बैंक",
+      "en": "Rastriya Banijya Bank"
+    },
+    "branch": {
+      "ne": "नयाँ बानेश्वर",
+      "en": "New Baneshwor"
+    },
+    "accountName": {
+      "ne": "काफ्ले समाज",
+      "en": "Kafle Samaj"
+    },
+    "accountNumber": "142000406601"
+  }
+}
