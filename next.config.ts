@@ -66,13 +66,6 @@ const nextConfig: NextConfig = {
         // In development the Banshabali API (and its photos) runs on localhost.
         dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
     },
-    async rewrites() {
-        // The Banshabali reader (components/pdf-reader.tsx) loads PDFs page by page with HTTP
-        // range requests. Sanity's CDN doesn't expose Accept-Ranges cross-origin, so the browser
-        // would fetch the whole file (hundreds of MB); served same-origin, only the pages read are fetched.
-        const project = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "dzr62s2p";
-        return [{source: "/api/banshawali/:dataset/:file([a-f0-9]+\\.pdf)", destination: `https://cdn.sanity.io/files/${project}/:dataset/:file`}];
-    },
     async redirects() {
         return [
             ...Object.entries(LEGACY_MENU).map(([slug, destination]) => ({source: `/menu/${slug}`, destination, permanent: true})),
