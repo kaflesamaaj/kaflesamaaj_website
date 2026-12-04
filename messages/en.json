@@ -96,7 +96,8 @@
             "congratulations": "Congratulations",
             "born": "Born",
             "naming": "Naming"
-        }
+        },
+        "read_banshabali": "Read the Banshabali"
     },
     "pages": {
         "about": {
@@ -373,7 +374,8 @@
             }
         ],
         "cta_title": "Find your family today",
-        "cta_description": "Open the Digital Banshabali, or fill in the form to add missing names."
+        "cta_description": "Open the Digital Banshabali, or fill in the form to add missing names.",
+        "read": "Read"
     },
     "positions": {
         "title": "Positions",
@@ -390,5 +392,21 @@
         "ever_count": "{n} ever held",
         "vacant": "Vacant now",
         "history_link": "Full history of this post"
+    },
+    "reader": {
+        "title": "Read the Banshabali",
+        "back": "Back",
+        "versions": "Versions",
+        "download": "Download",
+        "loading": "Opening the Banshabali…",
+        "error": "The PDF couldn't be shown in this browser.",
+        "open_original": "Open the PDF directly",
+        "page": "Page",
+        "zoom_in": "Zoom in",
+        "zoom_out": "Zoom out",
+        "fit_width": "Fit to width",
+        "toolbar": "PDF controls",
+        "progress": "{loaded} of {total} MB",
+        "slow": "This is a large file and may take a while to open. You can download it instead."
     }
 }

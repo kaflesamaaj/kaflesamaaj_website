@@ -1,6 +1,6 @@
 import Image from "next/image";
 import {getTranslations} from "next-intl/server";
-import {ArrowRight, FileText, Heart, Network, Quote} from "lucide-react";
+import {ArrowRight, BookOpen, FileText, Heart, Network, Quote} from "lucide-react";
 import {Link} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
 import {BANSHABALI_PAGE, BANSHABALI_URL} from "@/lib/navigation";
@@ -8,7 +8,7 @@ import {cn} from "@/lib/utils";
 import {BanshawaliBook} from "@/components/banshawali-book";
 import type {BanshawaliVersion, Committee, FamilyFeedData, Page, PostSummary, Publication, Settings} from "@/lib/content";
 import {formatDate} from "@/lib/dates";
-import {BanshawaliDownloads, type DownloadVersion} from "@/components/home/banshawali-downloads";
+import {viewablePdfUrl} from "@/lib/pdf-url";
 import {Container, SectionHeader, ViewAllLink} from "@/components/page-shell";
 import {NoticeFeature, NoticeTile, PersonCard, POST_ROUTES, toneAt} from "@/components/cards";
 import {NewsHero, type NewsSlide} from "@/components/home/news-hero";
@@ -165,12 +165,29 @@ function fileSize(bytes: number | null | undefined, locale: Locale) {
     return `${new Intl.NumberFormat(locale === "ne" ? "ne-NP" : "en-GB", {maximumFractionDigits: 0}).format(bytes / 1e6)} MB`;
 }
 
-/** Every downloadable Banshabali, newest first: CMS versions, or the PDF in Publications before any exist. */
+export interface DownloadVersion {
+    id: string;
+    title: string;
+    description?: string | null;
+    /** Already formatted for the current locale. */
+    date: string;
+    size?: string;
+    /** Download link (secondary action). */
+    href: string;
+    /** What the reader loads. */
+    file: string;
+    /** The reader, opened on this version. */
+    readHref: string;
+}
+
+const readHref = (id: string) => `${BANSHABALI_PAGE}/read?v=${encodeURIComponent(id)}`;
+
+/** Every Banshabali PDF, newest first: CMS versions, or the PDF in Publications before any exist. */
 export function banshabaliDownloads(versions: BanshawaliVersion[], pdf: Publication | undefined, locale: Locale): DownloadVersion[] {
     if (versions.length) {
-        return versions.map((v) => ({id: v.id, title: v.title, description: v.description, date: formatDate(v.publishedAt, locale), size: fileSize(v.size, locale), href: asDownload(v.fileUrl)}));
+        return versions.map((v) => ({id: v.id, title: v.title, description: v.description, date: formatDate(v.publishedAt, locale), size: fileSize(v.size, locale), href: asDownload(v.fileUrl), file: viewablePdfUrl(v.fileUrl), readHref: readHref(v.id)}));
     }
-    return pdf ? [{id: pdf.slug, title: pdf.title, description: pdf.description, date: formatDate(pdf.publishedAt, locale), href: pdf.fileUrl}] : [];
+    return pdf ? [{id: pdf.slug, title: pdf.title, description: pdf.description, date: formatDate(pdf.publishedAt, locale), href: pdf.fileUrl, file: viewablePdfUrl(pdf.fileUrl), readHref: readHref(pdf.slug)}] : [];
 }
 
 /**
@@ -189,7 +206,7 @@ export async function BanshabaliSection({versions, pdf, formHref, locale, varian
         <section aria-labelledby="banshabali" className="bg-tint overflow-hidden">
             <Container className={cn("grid items-center gap-10 lg:grid-cols-12 lg:gap-14", isPage ? "pt-24 pb-14 md:pt-32 md:pb-20" : "py-14 md:py-20")}>
                 <div className="flex flex-col lg:col-span-5">
-                    <BanshawaliBook spine={t("home.banshabali_title")} href={downloads[0]?.href} label={t("home.download_banshabali")} className="-mt-3 -ml-7"/>
+                    <BanshawaliBook spine={t("home.banshabali_title")} href={downloads[0]?.readHref} label={t("home.read_banshabali")} className="-mt-3 -ml-7"/>
                     {isPage && <p className="eyebrow mt-4">{t("banshabali_page.eyebrow")}</p>}
                     <Heading id="banshabali" className={cn("text-h1", isPage ? "mt-3" : "mt-4")}>{isPage ? t("banshabali_page.title") : t("home.banshabali_title")}</Heading>
                     <p className="mt-4 max-w-md text-lead text-foreground/75">{isPage ? t("banshabali_page.lead") : t("home.banshabali_description")}</p>
@@ -197,7 +214,12 @@ export async function BanshabaliSection({versions, pdf, formHref, locale, varian
                         <a href={BANSHABALI_URL} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-small font-semibold text-background hover:bg-foreground/85">
                             <Network className="size-4" aria-hidden/> {t("home.open_digital_banshabali")}
                         </a>
-                        <BanshawaliDownloads versions={downloads}/>
+                        {downloads[0] && (
+                            // The reader opens in a new tab; downloading is a secondary action inside it.
+                            <Link href={downloads[0].readHref} target="_blank" className={secondary}>
+                                <BookOpen className="size-4" aria-hidden/> {t("home.read_banshabali")}
+                            </Link>
+                        )}
                         {formHref && (
                             <Link href={formHref} className={secondary}>
                                 <FileText className="size-4" aria-hidden/> {t("home.banshabali_form")}
