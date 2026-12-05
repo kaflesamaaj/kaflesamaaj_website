@@ -16,79 +16,79 @@
     --radius: 0.875rem;
 
     /*
-     * Palette shared with the Digital Banshawali app (kafle.banshabali.com):
-     * primary #9747FF, blue accent from its --color_5 / --color_2, and its
-     * cool #f2f6fc page tone for the surfaces.
+     * Palette: forest green #013328 (brand), copper #CC8B65 (accent),
+     * cream #E3DCD2 (surfaces) and ink #100C0D (text). Lighter or deeper
+     * steps of these are derived where contrast needs it (all AA).
      */
-    --background: #ffffff;
-    --foreground: #0f172a;
+    --background: #fbf9f6;
+    --foreground: #100c0d;
 
     /* Tonal surfaces used instead of bordered cards */
-    --surface: #f2f6fc;
-    --surface-strong: #e6ecf6;
+    --surface: #f2ede6;
+    --surface-strong: #e3dcd2;
 
-    --card: #f2f6fc;
-    --card-foreground: #0f172a;
+    --card: #f2ede6;
+    --card-foreground: #100c0d;
 
-    --popover: #ffffff;
-    --popover-foreground: #0f172a;
+    --popover: #fdfcfa;
+    --popover-foreground: #100c0d;
 
-    /* Brand: purple. White text on it is 4.5:1 (AA). */
-    --primary: #9747ff;
+    /* Brand: forest green. White text on it is ~14:1. */
+    --primary: #013328;
     --primary-foreground: #ffffff;
     /* Fill for solid primary surfaces (bg-primary, bg-tone): always takes white text. */
-    --primary-solid: #9747ff;
-    --primary-soft: #f1e8ff;
-    --primary-soft-foreground: #5b21b6;
+    --primary-solid: #013328;
+    --primary-soft: #dce8e3;
+    --primary-soft-foreground: #013328;
 
-    --secondary: #e6ecf6;
-    --secondary-foreground: #1e293b;
+    --secondary: #e3dcd2;
+    --secondary-foreground: #2a2324;
 
-    --muted: #f2f6fc;
-    --muted-foreground: #5b6474;
+    --muted: #f2ede6;
+    --muted-foreground: #645a55;
 
-    --accent: #e6ecf6;
-    --accent-foreground: #1e293b;
+    --accent: #e3dcd2;
+    --accent-foreground: #2a2324;
 
-    /* Blue counter-accent (app --color_5, deepened for text; --color_2 as the fill) */
-    --cool: #1373cc;
-    --cool-soft: #bfd3f8;
-    --cool-soft-foreground: #0f3d7a;
+    /* Copper counter-accent, deepened for text on light surfaces */
+    --cool: #9a5a36;
+    --cool-soft: #f5e6dc;
+    --cool-soft-foreground: #7a4122;
 
     --destructive: #c62828;
     --destructive-foreground: #ffffff;
 
-    --border: #e1e7f1;
-    --input: #e6ecf6;
-    --ring: #9747ff;
+    --border: #e3dcd2;
+    --input: #e3dcd2;
+    --ring: #013328;
 
-    --overlay: rgb(10 16 32 / 0.6);
+    --overlay: rgb(16 12 13 / 0.6);
 
-    --brand-from: #9747ff;
-    --brand-to: #4c1d95;
+    --brand-from: #0a4d3d;
+    --brand-to: #013328;
 
     /*
-     * Flat accent palette. Purple stays the brand; these give each part of
+     * Flat accent palette. Green stays the brand; these give each part of
      * the page its own colour so it is not all one hue. Each has a solid fill,
      * the text colour that goes on that fill (fg), a soft tint for surfaces and
      * the ink to use on that tint (all AA). Pick one per element with the
      * `tone-*` utilities, then colour its parts with bg-tone / bg-tone-soft /
      * text-tone-ink / text-tone-fg.
      */
-    --marigold: #f5a524;
-    --marigold-fg: #3d2400;
-    --marigold-soft: #fff1d6;
-    --marigold-ink: #8a4b00;
+    --marigold: #cc8b65;
+    --marigold-fg: #100c0d;
+    --marigold-soft: #f5e6dc;
+    --marigold-ink: #7a4122;
 
     --vermilion: #d6362f;
     --vermilion-fg: #ffffff;
     --vermilion-soft: #ffe7e4;
     --vermilion-ink: #a3241d;
 
-    --jade: #0d7f73;
+    --jade: #0d5c4a;
     --jade-fg: #ffffff;
-    --jade-soft: #d9f4ef;
-    --jade-ink: #0b5e56;
+    --jade-soft: #dce8e3;
+    --jade-ink: #013328;
 
     --leaf: #26803a;
     --leaf-fg: #ffffff;
@@ -105,7 +105,7 @@
     --berry-soft: #fce6f0;
     --berry-ink: #9d174d;
 
-    /* Default tone: the brand purple */
+    /* Default tone: the brand green */
     --tone-solid: var(--primary);
     --tone-fill: var(--primary-solid);
     --tone-fg: var(--primary-foreground);
@@ -115,72 +115,67 @@
 
 .dark {
     /*
-     * Soft dark: a charcoal base with a faint violet cast (not black), evenly
-     * spaced surface steps (background → surface → surface-strong ≈ 1.13 → 1.22
-     * contrast) and an off-white for text (~13.6:1, not a harsh ~17:1).
-     * The purple is lifted to #b48aff so it reads on dark; buttons on it use
-     * dark text. Flat: no gradients in dark mode.
+     * Ink base (#100C0D) with warm surface steps and cream text (~14:1).
+     * The green is lifted to #6fbfa6 for text and links on dark; solid fills
+     * use a deeper green that keeps white labels. Flat: no gradients.
      */
-    --background: #1a181d;
-    --foreground: #e4e1ea;
+    --background: #100c0d;
+    --foreground: #e3dcd2;
 
-    --surface: #25232a;
-    --surface-strong: #34313a;
+    --surface: #1d1819;
+    --surface-strong: #2a2425;
 
-    --card: #25232a;
-    --card-foreground: #e4e1ea;
+    --card: #1d1819;
+    --card-foreground: #e3dcd2;
 
-    --popover: #2c2a31;
-    --popover-foreground: #e4e1ea;
+    --popover: #241f20;
+    --popover-foreground: #e3dcd2;
 
-    --primary: #b48aff;
-    /* Solid primary fills keep white labels in dark mode too: --primary stays the
-       light lilac for text/links on dark surfaces, fills use the deeper --primary-solid
-       (white on #8a3ffc ≈ 5:1, AA). */
+    --primary: #6fbfa6;
     --primary-foreground: #ffffff;
-    --primary-solid: #8a3ffc;
-    --primary-soft: #3a2a57;
-    --primary-soft-foreground: #d9c2ff;
+    --primary-solid: #0b5a47;
+    --primary-soft: #12302a;
+    --primary-soft-foreground: #a9dccb;
 
-    --secondary: #34313a;
-    --secondary-foreground: #e4e1ea;
+    --secondary: #2a2425;
+    --secondary-foreground: #e3dcd2;
 
-    --muted: #25232a;
-    --muted-foreground: #a7a2b1;
+    --muted: #1d1819;
+    --muted-foreground: #a89f99;
 
-    --accent: #37343d;
-    --accent-foreground: #e4e1ea;
+    --accent: #2d2728;
+    --accent-foreground: #e3dcd2;
 
-    --cool: #6aa8e6;
-    --cool-soft: #24324a;
-    --cool-soft-foreground: #cfdcff;
+    --cool: #cc8b65;
+    --cool-soft: #33231a;
+    --cool-soft-foreground: #ebc3a9;
 
     --destructive: #e57373;
-    --destructive-foreground: #1a181d;
+    --destructive-foreground: #100c0d;
 
-    --border: #3d3a44;
-    --input: #34313a;
-    --ring: #b48aff;
+    --border: #342d2e;
+    --input: #2a2425;
+    --ring: #6fbfa6;
 
-    --overlay: rgb(8 6 12 / 0.7);
+    --overlay: rgb(6 4 5 / 0.7);
 
-    --brand-from: #3b2566;
-    --brand-to: #3b2566;
+    --brand-from: #013328;
+    --brand-to: #013328;
 
-    --marigold: #f5b452;
-    --marigold-fg: #1a181d;
-    --marigold-soft: #3a2e1a;
-    --marigold-ink: #f8d49a;
+    --marigold: #cc8b65;
+    --marigold-fg: #100c0d;
+    --marigold-soft: #33231a;
+    --marigold-ink: #ebc3a9;
 
     --vermilion: #f2777a;
     --vermilion-fg: #1a181d;
     --vermilion-soft: #3d2224;
     --vermilion-ink: #ffc0bd;
 
-    --jade: #3cc6b4;
-    --jade-fg: #1a181d;
-    --jade-soft: #183531;
-    --jade-ink: #a6eadf;
+    --jade: #6fbfa6;
+    --jade-fg: #100c0d;
+    --jade-soft: #12302a;
+    --jade-ink: #a9dccb;
 
     --leaf: #5cc274;
     --leaf-fg: #1a181d;
@@ -266,7 +261,7 @@ html,
 }
 
 @theme inline {
-    --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-akshar), ui-sans-serif, system-ui, sans-serif;
 
     --text-display: clamp(3rem, 2rem + 3.6vw, 5rem);
     --text-display--line-height: var(--lh-display);

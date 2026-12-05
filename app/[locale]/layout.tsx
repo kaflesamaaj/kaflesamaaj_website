@@ -9,7 +9,7 @@ import {ThemeProvider} from "@/components/theme-provider";
 import {TooltipProvider} from "@/components/ui/tooltip";
 import {SiteHeader} from "@/components/site-header";
 import {SiteFooter} from "@/components/site-footer";
-import {mukta} from "@/lib/fonts";
+import {akshar, mukta} from "@/lib/fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -37,8 +37,8 @@ export async function generateMetadata({params}: Omit<Props, "children">): Promi
 
 export const viewport: Viewport = {
     themeColor: [
-        {media: "(prefers-color-scheme: light)", color: "#ffffff"},
-        {media: "(prefers-color-scheme: dark)", color: "#1a181d"},
+        {media: "(prefers-color-scheme: light)", color: "#fbf9f6"},
+        {media: "(prefers-color-scheme: dark)", color: "#100c0d"},
     ],
 };
 
@@ -49,7 +49,7 @@ export default async function LocaleLayout({children, params}: Props) {
 
     return (
         // suppressHydrationWarning: next-themes sets the theme class before React hydrates
-        <html lang={localeMeta[locale].hreflang} dir={localeMeta[locale].dir} className={mukta.variable} suppressHydrationWarning>
+        <html lang={localeMeta[locale].hreflang} dir={localeMeta[locale].dir} className={`${akshar.variable} ${mukta.variable}`} suppressHydrationWarning>
             <body className="flex min-h-screen flex-col">
                 <ThemeProvider>
                     <NextIntlClientProvider>

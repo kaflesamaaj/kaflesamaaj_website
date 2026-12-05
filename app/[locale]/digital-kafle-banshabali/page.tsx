@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import Image from "next/image";
 import {getTranslations, setRequestLocale} from "next-intl/server";
-import {ArrowRight, BookOpen, Download, FileDown, FileText, GitBranch, Globe, Heart, Layers, Network, Plus, Search, Smartphone, UserPlus, Users} from "lucide-react";
+import {ArrowRight, FileDown, GitBranch, Globe, Heart, Layers, Network, Plus, Search, Smartphone, UserPlus, Users} from "lucide-react";
 import {Link} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
 import {getBanshawaliVersions, getPost, getPublications} from "@/lib/content";
@@ -15,7 +15,7 @@ import {cn} from "@/lib/utils";
  * Digital Kafle Banshabali: the site's page about the family-tree app.
  *
  *   hero (the home page's Banshabali band, as h1) → what it is → what you can
- *   do (bento cards) → how it works (steps band) → downloads → FAQ → CTA.
+ *   do (bento cards) → how it works (steps band) → FAQ → CTA.
  *
  * Every "Digital Banshabali" link on the site points here; the buttons on the
  * page open the app itself (BANSHABALI_URL). Copy lives in messages/*.json
@@ -222,44 +222,7 @@ export default async function Page({params}: Props) {
                 </Container>
             </section>
 
-            {/* 5 · Downloads */}
-            {downloads.length > 0 && (
-                <Container className="flex scroll-mt-24 flex-col gap-10 pt-20 md:pt-28">
-                    <div id="downloads" className="scroll-mt-28">
-                        <SectionHeader title={t("banshabali_page.downloads_title")} description={t("banshabali_page.downloads_description")}/>
-                    </div>
-                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                        {downloads.map((d, i) => (
-                            <li key={d.id}>
-                                <div className="flex h-full flex-col gap-6 rounded-[1.75rem] bg-surface p-6 md:p-7">
-                                    <div className="flex items-start justify-between gap-4">
-                                        <span className="grid size-12 place-items-center rounded-xl bg-icon text-primary">
-                                            <FileText className="size-5" strokeWidth={1.75} aria-hidden/>
-                                        </span>
-                                        {i === 0 && <span className="rounded-full bg-primary px-3 py-1 text-meta leading-none font-semibold text-primary-foreground">{t("home.latest_version")}</span>}
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                        <h3 className="text-title">{d.title}</h3>
-                                        <p className="text-meta text-muted-foreground">{[d.date, d.size].filter(Boolean).join(" · ")}</p>
-                                        {d.description && <p className="mt-1 line-clamp-3 text-small text-muted-foreground">{d.description}</p>}
-                                    </div>
-                                    {/* Reading (new tab, every version switchable there) comes first; downloading is secondary. */}
-                                    <div className="mt-auto flex flex-wrap items-center gap-1">
-                                        <Link href={d.readHref} target="_blank" className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-small font-semibold text-background hover:bg-foreground/85">
-                                            <BookOpen className="size-4" aria-hidden/> {t("banshabali_page.read")}
-                                        </Link>
-                                        <a href={d.href} className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-small font-semibold text-foreground hover:bg-background/60">
-                                            <Download className="size-4" aria-hidden/> {t("banshabali_page.download")}
-                                        </a>
-                                    </div>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                </Container>
-            )}
-
-            {/* 6 · FAQ (also emitted as FAQPage structured data above) */}
+            {/* 5 · FAQ (also emitted as FAQPage structured data above) */}
             <Container className="grid gap-x-16 gap-y-10 py-20 md:py-28 lg:grid-cols-12">
                 <div className="flex flex-col gap-4 lg:col-span-4">
                     <h2 id="faq" className="text-h2">{t("banshabali_page.faq_title")}</h2>
@@ -283,7 +246,7 @@ export default async function Page({params}: Props) {
                 </div>
             </Container>
 
-            {/* 7 · Closing call to action */}
+            {/* 6 · Closing call to action */}
             <Container className="pb-8">
                 <section className="bg-brand flex flex-col gap-8 rounded-[2rem] p-8 text-white md:flex-row md:items-center md:justify-between md:p-14">
                     <div className="flex max-w-xl flex-col">
