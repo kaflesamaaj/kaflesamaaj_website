@@ -38,7 +38,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     const {locale} = await params;
     const t = await getTranslations({locale, namespace: "banshabali_page"});
     return {
-        ...pageMetadata({locale, path: BANSHABALI_PAGE, title: t("meta_title"), description: t("meta_description"), image: `${SITE_URL}/assets/banshabali/tree.webp`}),
+        ...pageMetadata({locale, path: BANSHABALI_PAGE, title: t("meta_title"), description: t("meta_description")}),
         // The full title is already descriptive; skip the "| Kafle Samaaj" template.
         title: {absolute: t("meta_title")},
         keywords: t("keywords"),
@@ -146,7 +146,7 @@ export default async function Page({params}: Props) {
                 <SectionHeader eyebrow={t("banshabali_page.features_eyebrow")} title={t("banshabali_page.features_title")}/>
                 <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <li className="sm:col-span-2 lg:row-span-2">
-                        <a href={BANSHABALI_URL} target="_blank" rel="noopener" className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-primary-soft text-primary-soft-foreground hover:bg-primary-soft/75">
+                        <a href={BANSHABALI_URL} className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-primary-soft text-primary-soft-foreground hover:bg-primary-soft/75">
                             <div className="flex flex-col gap-3 p-7 md:p-9">
                                 <span className="grid size-12 place-items-center rounded-xl bg-background/70 text-primary">
                                     <Network className="size-5" strokeWidth={1.75} aria-hidden/>
@@ -254,7 +254,7 @@ export default async function Page({params}: Props) {
                         <p className="mt-3 text-lead text-white/80">{t("banshabali_page.cta_description")}</p>
                     </div>
                     <div className="flex shrink-0 flex-wrap gap-2.5">
-                        <a href={BANSHABALI_URL} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-body font-semibold text-(--brand-to) hover:bg-white/90">
+                        <a href={BANSHABALI_URL} className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-body font-semibold text-(--brand-to) hover:bg-white/90">
                             <Network className="size-4" aria-hidden/> {t("home.open_digital_banshabali")}
                         </a>
                         {formHref && (

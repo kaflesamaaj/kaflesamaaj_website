@@ -38,7 +38,7 @@ export function BanshawaliBook({spine, href, label, className}: BanshawaliBookPr
 
     if (!href) return <div className={cn("w-fit", className)}>{book}</div>;
     return (
-        <Link href={href} target="_blank" aria-label={label} className={cn("block w-fit rounded-xl", className)}>
+        <Link href={href} aria-label={label} className={cn("block w-fit rounded-xl", className)}>
             {book}
         </Link>
     );

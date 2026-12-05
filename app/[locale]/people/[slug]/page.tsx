@@ -117,8 +117,6 @@ export default async function Page({params, searchParams}: Props) {
                     <div className="flex flex-col gap-3">
                         <a
                             href={p.profileUrl}
-                            target="_blank"
-                            rel="noopener"
                             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold whitespace-nowrap text-primary-foreground transition-[background-color,transform] hover:bg-primary/90 active:scale-[0.98]"
                         >
                             {t("members.banshabali_cta")} <ArrowUpRight className="size-5" aria-hidden/>
@@ -126,7 +124,7 @@ export default async function Page({params, searchParams}: Props) {
                         <p className="text-xs leading-relaxed text-muted-foreground">
                             {t.rich("members.banshabali_note", {
                                 link: (chunks) => (
-                                    <a href={banshabaliHome} target="_blank" rel="noopener" className="font-medium text-primary hover:underline hover:underline-offset-2">
+                                    <a href={banshabaliHome} className="font-medium text-primary hover:underline hover:underline-offset-2">
                                         {chunks}
                                     </a>
                                 ),
