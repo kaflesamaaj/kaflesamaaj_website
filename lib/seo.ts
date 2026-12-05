@@ -18,7 +18,7 @@ export const INDEXABLE = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "
 
 const SITE_NAME: Record<Locale, string> = {ne: ne.metadata.site_name, en: en.metadata.site_name};
 // Shared when a page has no image of its own (a page's openGraph replaces the layout's, so it's set here).
-const DEFAULT_IMAGE = {url: "/assets/banshabali/tree.webp", width: 1708, height: 1000};
+const DEFAULT_IMAGE = {url: "/assets/og/share.jpg", width: 1200, height: 630};
 
 /** Absolute URL of `path` in `locale`, e.g. ("/posts", "en") → https://…/en/posts */
 export function localizedUrl(path: string, locale: Locale) {

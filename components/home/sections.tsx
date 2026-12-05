@@ -214,17 +214,17 @@ export async function BanshabaliSection({versions, pdf, formHref, locale, varian
                     <Heading id="banshabali" className={cn("text-h1", isPage ? "mt-3" : "mt-4")}>{isPage ? t("banshabali_page.title") : t("home.banshabali_title")}</Heading>
                     <p className="mt-4 max-w-md text-lead text-foreground/75">{isPage ? t("banshabali_page.lead") : t("home.banshabali_description")}</p>
 
-                    <a href={BANSHABALI_URL} target="_blank" rel="noopener" className="mt-8 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-foreground px-6 text-small font-semibold text-background hover:bg-foreground/85">
+                    <a href={BANSHABALI_URL} className="mt-8 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-foreground px-6 text-small font-semibold text-background hover:bg-foreground/85">
                         <Network className="size-4" aria-hidden/> {t("home.open_digital_banshabali")}
                     </a>
 
                     {downloads.length > 0 && (
                         <ul id="downloads" aria-label={t("banshabali_page.downloads_title")} className="mt-8 grid scroll-mt-28 gap-3 sm:grid-cols-2">
                             {downloads.map((d) => (
-                                // The whole card opens the reader (new tab) via the title's stretched link; download sits above it.
+                                // The whole card opens the reader via the title's stretched link; download sits above it.
                                 <li key={d.id} className="relative flex flex-col gap-6 rounded-2xl bg-background/70 p-5 shadow-sm hover:bg-background hover:shadow-md motion-safe:transition-[background-color,box-shadow]">
                                     <div className="flex flex-col gap-2">
-                                        <Link href={d.readHref} target="_blank" title={d.title} className="text-h2 font-extrabold after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
+                                        <Link href={d.readHref} title={d.title} className="text-h2 font-extrabold after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
                                             {d.year ? t("banshabali_page.version", {year: d.year}) : d.title}
                                         </Link>
                                         {d.size && <p className="text-meta text-muted-foreground">{d.size}</p>}
@@ -254,8 +254,6 @@ export async function BanshabaliSection({versions, pdf, formHref, locale, varian
             {/* The tree fills the band's right side, fading into the copy (below it on small screens); it opens the profile it shows. On the page it starts below the fixed header. */}
             <a
                 href={TREE_PROFILE_URL}
-                target="_blank"
-                rel="noopener"
                 aria-label={t("home.open_tree_profile")}
                 className={cn(
                     "relative -z-10 block h-80 [mask-image:linear-gradient(to_bottom,transparent,black_40%)] sm:h-[28rem] lg:absolute lg:right-0 lg:bottom-0 lg:h-auto lg:w-[58%] lg:[mask-image:linear-gradient(to_left,black_45%,transparent)]",
