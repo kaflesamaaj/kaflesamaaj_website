@@ -10,14 +10,6 @@ import {cn} from "@/lib/utils";
 export const POST_ROUTES = {news: "/news", notice: "/notices", article: "/articles"} as const;
 
 /**
- * Flat accent tones (app/globals.css), in the order lists cycle through them
- * so neighbours never share a colour. Purple stays for the brand moments.
- */
-export const TONES = ["tone-sky", "tone-marigold", "tone-jade", "tone-berry", "tone-leaf", "tone-vermilion"] as const;
-export type Tone = (typeof TONES)[number];
-export const toneAt = (i: number): Tone => TONES[i % TONES.length];
-
-/**
  * Compact notice row: date tile + title. Built for scanning a list quickly.
  * The title leads; the date is a quiet tonal tile so it orders the list
  * without competing with what the notice is about.
@@ -83,33 +75,32 @@ export async function NoticeFeature({post, locale}: {post: PostSummary; locale: 
 }
 
 /**
- * Older notices: a tonal tile, date on top, title anchored to the bottom.
- * With a `tone` the tile takes that accent's flat tint and a solid arrow dot.
+ * Older notices: a neutral tile, date on top, title anchored to the bottom.
  */
-export async function NoticeTile({post, locale, tone}: {post: PostSummary; locale: Locale; tone?: Tone}) {
+export async function NoticeTile({post, locale}: {post: PostSummary; locale: Locale}) {
     const t = await getTranslations("common");
     const d = dateParts(post.publishedAt, locale);
     return (
         <Link
             href={`${POST_ROUTES[post.postType]}/${post.slug}`}
-            className={cn("group flex h-full min-h-44 flex-col gap-6 rounded-2xl p-5", tone ? [tone, "bg-tone-soft hover:bg-tone-soft/70"] : "bg-surface hover:bg-surface-strong")}
+            className="group flex h-full min-h-44 flex-col gap-6 rounded-2xl bg-surface p-5 hover:bg-surface-strong"
         >
             <div className="flex items-start justify-between gap-4">
                 <time dateTime={post.publishedAt} className="flex items-center gap-2.5">
-                    <span className={cn("text-h2 leading-none font-semibold", tone ? "text-tone-ink" : "text-primary")}>{d.day}</span>
+                    <span className="text-h2 leading-none font-semibold text-primary">{d.day}</span>
                     <span className="flex flex-col text-meta leading-tight">
-                        <span className={cn("font-semibold", tone ? "text-tone-ink" : "text-foreground/80")}>{d.month}</span>
-                        <span className={tone ? "text-tone-ink/75" : "text-muted-foreground"}>{d.year}</span>
+                        <span className="font-semibold text-foreground/80">{d.month}</span>
+                        <span className="text-muted-foreground">{d.year}</span>
                     </span>
                 </time>
-                <span className={cn("grid size-9 shrink-0 place-items-center rounded-full", tone ? "bg-tone text-tone-fg" : "bg-background text-muted-foreground group-hover:bg-primary group-hover:text-primary-foreground")}>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-background text-muted-foreground group-hover:bg-primary group-hover:text-primary-foreground">
                     <ArrowUpRight className="size-4" aria-hidden/>
                 </span>
             </div>
             <div className="mt-auto flex flex-col gap-2">
-                <h3 className={cn("line-clamp-3 text-body leading-(--lh-title) font-semibold", tone ? "group-hover:underline group-hover:underline-offset-4" : "group-hover:text-primary")}>{post.title}</h3>
+                <h3 className="line-clamp-3 text-body leading-(--lh-title) font-semibold group-hover:text-primary">{post.title}</h3>
                 {post.attachmentCount > 0 && (
-                    <span className={cn("flex items-center gap-1.5 text-meta", tone ? "text-tone-ink/80" : "text-muted-foreground")}>
+                    <span className="flex items-center gap-1.5 text-meta text-muted-foreground">
                         <Paperclip className="size-3.5" aria-hidden/> {t("files", {count: post.attachmentCount})}
                     </span>
                 )}
@@ -145,21 +136,19 @@ export function PostCard({post, locale, featured = false}: {post: PostSummary; l
 /**
  * Person tile: photo, name, role. The whole card opens the person's page (a
  * stretched link on the name); with `roleHref` the role is its own link, to
- * that post's history. With a `tone` the photo sits on a flat disc of that
- * accent, offset like a shadow, and the role takes its ink.
+ * that post's history. The photo sits in a thin ring set just off its edge.
  */
-export function PersonCard({person, role, roleHref, size = "md", tone}: {person: Person; role?: string | null; roleHref?: string; size?: "md" | "lg"; tone?: Tone}) {
+export function PersonCard({person, role, roleHref, size = "md"}: {person: Person; role?: string | null; roleHref?: string; size?: "md" | "lg"}) {
     const disc = size === "lg" ? "size-36" : "size-28";
-    const roleClass = cn("text-small font-medium", tone ? "text-tone-ink" : "text-primary");
+    const roleClass = "text-small font-medium text-muted-foreground";
     return (
-        <div className={cn("group relative flex flex-col items-center gap-4 rounded-2xl px-2 py-4 text-center", tone)}>
-            <span className={cn("relative block", disc)}>
-                {tone && <span aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 rounded-full bg-tone group-hover:translate-x-3 group-hover:translate-y-3"/>}
-                <span className={cn("relative block overflow-hidden rounded-full", disc, tone ? "bg-tone-soft" : "bg-icon")}>
+        <div className="group relative flex flex-col items-center gap-4 rounded-2xl px-2 py-4 text-center">
+            <span className="rounded-full p-1 ring-1 ring-foreground/12 group-hover:ring-primary/60 motion-safe:transition-shadow">
+                <span className={cn("relative block overflow-hidden rounded-full bg-surface", disc)}>
                     {person.photo?.url ? (
                         <Image src={person.photo.url} alt="" fill sizes={size === "lg" ? "144px" : "112px"} className="object-cover"/>
                     ) : (
-                        <UserRound className={cn("absolute inset-0 m-auto size-1/2", tone ? "text-tone-ink/60" : "text-primary/50")} aria-hidden/>
+                        <UserRound className="absolute inset-0 m-auto size-1/2 text-muted-foreground/50" aria-hidden/>
                     )}
                 </span>
             </span>
@@ -167,8 +156,7 @@ export function PersonCard({person, role, roleHref, size = "md", tone}: {person:
                 <Link
                     href={`/people/${person.slug}`}
                     className={cn(
-                        "font-semibold outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring",
-                        tone ? "group-hover:underline group-hover:underline-offset-4" : "group-hover:text-primary",
+                        "font-semibold outline-none group-hover:text-primary after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring",
                         size === "lg" ? "text-title" : "text-body leading-[var(--lh-title)]",
                     )}
                 >
@@ -176,7 +164,7 @@ export function PersonCard({person, role, roleHref, size = "md", tone}: {person:
                 </Link>
                 {role &&
                     (roleHref ? (
-                        <Link href={roleHref} className={cn(roleClass, "relative z-10 rounded-full px-2 underline-offset-4 hover:underline")}>
+                        <Link href={roleHref} className={cn(roleClass, "relative z-10 rounded-full px-2 underline-offset-4 hover:text-foreground hover:underline")}>
                             {role}
                         </Link>
                     ) : (

@@ -35,6 +35,21 @@ export function formatDate(iso: string | undefined | null, locale: Locale, style
     }).format(new Date(iso));
 }
 
+/** Year only: Bikram Sambat in Devanagari for ne (e.g. "२०८३"), Gregorian for en. */
+export function formatYear(iso: string | undefined | null, locale: Locale): string {
+    if (!iso) return "";
+    const local = nepalCalendarDate(iso);
+    if (Number.isNaN(local.getTime())) return "";
+    if (locale === "ne") {
+        try {
+            return new NepaliDate(local).format("YYYY", "np");
+        } catch {
+            // outside the converter's supported range — fall through to Gregorian
+        }
+    }
+    return new Intl.NumberFormat(locale === "ne" ? "ne-NP" : "en-GB", {useGrouping: false}).format(local.getFullYear());
+}
+
 /** Day + short month parts for compact date badges. */
 export function dateParts(iso: string, locale: Locale): {day: string; month: string; year: string} {
     const local = nepalCalendarDate(iso);

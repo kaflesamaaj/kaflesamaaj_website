@@ -1,16 +1,16 @@
 import Image from "next/image";
 import {getTranslations} from "next-intl/server";
-import {ArrowRight, BookOpen, FileText, Heart, Network, Quote} from "lucide-react";
+import {ArrowRight, Download, Heart, Network, Quote} from "lucide-react";
 import {Link} from "@/i18n/navigation";
 import type {Locale} from "@/i18n/routing";
 import {BANSHABALI_PAGE, BANSHABALI_URL} from "@/lib/navigation";
 import {cn} from "@/lib/utils";
 import {BanshawaliBook} from "@/components/banshawali-book";
 import type {BanshawaliVersion, Committee, FamilyFeedData, Page, PostSummary, Publication, Settings} from "@/lib/content";
-import {formatDate} from "@/lib/dates";
+import {formatDate, formatYear} from "@/lib/dates";
 import {viewablePdfUrl} from "@/lib/pdf-url";
 import {Container, SectionHeader, ViewAllLink} from "@/components/page-shell";
-import {NoticeFeature, NoticeTile, PersonCard, POST_ROUTES, toneAt} from "@/components/cards";
+import {NoticeFeature, NoticeTile, PersonCard, POST_ROUTES} from "@/components/cards";
 import {NewsHero, type NewsSlide} from "@/components/home/news-hero";
 import {FamilyFeed} from "@/components/home/family-feed";
 import {BankCard} from "@/components/bank-card";
@@ -90,9 +90,9 @@ export async function NoticesAndFamilyFeed({notices, family, locale}: {notices: 
                         <NoticeFeature post={notices[0]} locale={locale}/>
                         {notices.length > 1 && (
                             <ul className={`grid gap-3 sm:grid-cols-2 ${hasFamily ? "" : "lg:grid-cols-4"}`}>
-                                {notices.slice(1, 5).map((n, i) => (
+                                {notices.slice(1, 5).map((n) => (
                                     <li key={n.slug}>
-                                        <NoticeTile post={n} locale={locale} tone={toneAt(i)}/>
+                                        <NoticeTile post={n} locale={locale}/>
                                     </li>
                                 ))}
                             </ul>
@@ -171,6 +171,7 @@ export interface DownloadVersion {
     description?: string | null;
     /** Already formatted for the current locale. */
     date: string;
+    year: string;
     size?: string;
     /** Download link (secondary action). */
     href: string;
@@ -185,9 +186,9 @@ const readHref = (id: string) => `${BANSHABALI_PAGE}/read?v=${encodeURIComponent
 /** Every Banshabali PDF, newest first: CMS versions, or the PDF in Publications before any exist. */
 export function banshabaliDownloads(versions: BanshawaliVersion[], pdf: Publication | undefined, locale: Locale): DownloadVersion[] {
     if (versions.length) {
-        return versions.map((v) => ({id: v.id, title: v.title, description: v.description, date: formatDate(v.publishedAt, locale), size: fileSize(v.size, locale), href: asDownload(v.fileUrl), file: viewablePdfUrl(v.fileUrl), readHref: readHref(v.id)}));
+        return versions.map((v) => ({id: v.id, title: v.title, description: v.description, date: formatDate(v.publishedAt, locale), year: formatYear(v.publishedAt, locale), size: fileSize(v.size, locale), href: asDownload(v.fileUrl), file: viewablePdfUrl(v.fileUrl), readHref: readHref(v.id)}));
     }
-    return pdf ? [{id: pdf.slug, title: pdf.title, description: pdf.description, date: formatDate(pdf.publishedAt, locale), href: pdf.fileUrl, file: viewablePdfUrl(pdf.fileUrl), readHref: readHref(pdf.slug)}] : [];
+    return pdf ? [{id: pdf.slug, title: pdf.title, description: pdf.description, date: formatDate(pdf.publishedAt, locale), year: formatYear(pdf.publishedAt, locale), href: pdf.fileUrl, file: viewablePdfUrl(pdf.fileUrl), readHref: readHref(pdf.slug)}] : [];
 }
 
 /**
@@ -200,47 +201,81 @@ export async function BanshabaliSection({versions, pdf, formHref, locale, varian
     const downloads = banshabaliDownloads(versions, pdf, locale);
     const isPage = variant === "page";
     const Heading = isPage ? "h1" : "h2";
-    const secondary = "inline-flex h-12 items-center gap-2 rounded-full px-5 text-small font-semibold text-foreground hover:bg-background/60";
+    const secondary = "inline-flex h-11 items-center rounded-full px-4 text-small font-semibold text-foreground hover:bg-background/60";
+    const imageAlt = isPage ? t("banshabali_page.tree_alt") : "";
     return (
         // Full-bleed band: under the home hero it butts straight onto it; the content keeps to the page grid.
-        <section aria-labelledby="banshabali" className="bg-tint overflow-hidden">
-            <Container className={cn("grid items-center gap-10 lg:grid-cols-12 lg:gap-14", isPage ? "pt-24 pb-14 md:pt-32 md:pb-20" : "py-14 md:py-20")}>
-                <div className="flex flex-col lg:col-span-5">
+        <section aria-labelledby="banshabali" className="bg-tint relative isolate overflow-hidden">
+            {/* Clicks pass through the empty right half to the tree link behind it. */}
+            <Container className={cn("pointer-events-none flex flex-col", isPage ? "pt-24 pb-10 md:pt-32 lg:pb-44" : "py-14 md:py-20")}>
+                <div className="pointer-events-auto flex flex-col lg:max-w-xl">
                     <BanshawaliBook spine={t("home.banshabali_title")} href={downloads[0]?.readHref} label={t("home.read_banshabali")} className="-mt-3 -ml-7"/>
                     {isPage && <p className="eyebrow mt-4">{t("banshabali_page.eyebrow")}</p>}
                     <Heading id="banshabali" className={cn("text-h1", isPage ? "mt-3" : "mt-4")}>{isPage ? t("banshabali_page.title") : t("home.banshabali_title")}</Heading>
                     <p className="mt-4 max-w-md text-lead text-foreground/75">{isPage ? t("banshabali_page.lead") : t("home.banshabali_description")}</p>
-                    <div className="mt-8 flex flex-wrap gap-2">
-                        <a href={BANSHABALI_URL} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-small font-semibold text-background hover:bg-foreground/85">
-                            <Network className="size-4" aria-hidden/> {t("home.open_digital_banshabali")}
-                        </a>
-                        {downloads[0] && (
-                            // The reader opens in a new tab; downloading is a secondary action inside it.
-                            <Link href={downloads[0].readHref} target="_blank" className={secondary}>
-                                <BookOpen className="size-4" aria-hidden/> {t("home.read_banshabali")}
-                            </Link>
-                        )}
-                        {formHref && (
-                            <Link href={formHref} className={secondary}>
-                                <FileText className="size-4" aria-hidden/> {t("home.banshabali_form")}
-                            </Link>
-                        )}
-                    </div>
+
+                    <a href={BANSHABALI_URL} target="_blank" rel="noopener" className="mt-8 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-foreground px-6 text-small font-semibold text-background hover:bg-foreground/85">
+                        <Network className="size-4" aria-hidden/> {t("home.open_digital_banshabali")}
+                    </a>
+
+                    {downloads.length > 0 && (
+                        <ul id="downloads" aria-label={t("banshabali_page.downloads_title")} className="mt-8 grid scroll-mt-28 gap-3 sm:grid-cols-2">
+                            {downloads.map((d) => (
+                                // The whole card opens the reader (new tab) via the title's stretched link; download sits above it.
+                                <li key={d.id} className="relative flex flex-col gap-6 rounded-2xl bg-background/70 p-5 shadow-sm hover:bg-background hover:shadow-md motion-safe:transition-[background-color,box-shadow]">
+                                    <div className="flex flex-col gap-2">
+                                        <Link href={d.readHref} target="_blank" title={d.title} className="text-h2 font-extrabold after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
+                                            {d.year ? t("banshabali_page.version", {year: d.year}) : d.title}
+                                        </Link>
+                                        {d.size && <p className="text-meta text-muted-foreground">{d.size}</p>}
+                                    </div>
+                                    {/* Left-aligned so the label grows into free space without reflowing the card. */}
+                                    <a href={d.href} className={cn(expandable, "relative mt-auto w-fit bg-surface text-foreground hover:bg-surface-strong")}>
+                                        <Download className="size-4 shrink-0" aria-hidden/>
+                                        <span className={expandableLabel}>{t("banshabali_page.download")}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+
+                    {formHref && (
+                        <Link href={formHref} className={cn(secondary, "mt-6 -ml-4 w-fit")}>
+                            {t("home.banshabali_form")}
+                        </Link>
+                    )}
                     {!isPage && (
-                        <Link href={BANSHABALI_PAGE} className="mt-6 inline-flex w-fit items-center gap-1.5 text-small font-semibold text-primary hover:underline hover:underline-offset-4">
+                        <Link href={BANSHABALI_PAGE} className="mt-4 inline-flex w-fit items-center gap-1.5 text-small font-semibold text-primary hover:underline hover:underline-offset-4">
                             {t("home.banshabali_learn_more")} <ArrowRight className="size-4" aria-hidden/>
                         </Link>
                     )}
                 </div>
-                <div className="lg:col-span-7">
-                    {/* tree-dark.webp: same screenshot with inverted lightness and a transparent background */}
-                    <Image src="/assets/banshabali/tree.webp" alt={isPage ? t("banshabali_page.tree_alt") : ""} width={1708} height={1000} priority={isPage} sizes="(min-width: 1024px) 55vw, 100vw" className="h-auto w-full mix-blend-multiply dark:hidden"/>
-                    <Image src="/assets/banshabali/tree-dark.webp" alt={isPage ? t("banshabali_page.tree_alt") : ""} width={1708} height={1000} sizes="(min-width: 1024px) 55vw, 100vw" className="hidden h-auto w-full dark:block"/>
-                </div>
             </Container>
+            {/* The tree fills the band's right side, fading into the copy (below it on small screens); it opens the profile it shows. On the page it starts below the fixed header. */}
+            <a
+                href={TREE_PROFILE_URL}
+                target="_blank"
+                rel="noopener"
+                aria-label={t("home.open_tree_profile")}
+                className={cn(
+                    "relative -z-10 block h-80 [mask-image:linear-gradient(to_bottom,transparent,black_40%)] sm:h-[28rem] lg:absolute lg:right-0 lg:bottom-0 lg:h-auto lg:w-[58%] lg:[mask-image:linear-gradient(to_left,black_45%,transparent)]",
+                    isPage ? "lg:top-24" : "lg:top-0",
+                )}
+            >
+                {/* tree-dark.webp: same screenshot with inverted lightness and a transparent background */}
+                <Image src="/assets/banshabali/tree.webp" alt={imageAlt} fill priority={isPage} sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-left-top mix-blend-multiply dark:hidden"/>
+                <Image src="/assets/banshabali/tree-dark.webp" alt={imageAlt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="hidden object-cover object-left-top dark:block"/>
+            </a>
         </section>
     );
 }
+
+/** The person highlighted in the tree screenshot (public/assets/banshabali/tree.webp). */
+const TREE_PROFILE_URL = `${BANSHABALI_URL}/ne/person/detail/152`;
+
+/* Icon-only action whose label slides out on hover or keyboard focus (the label stays in the accessible name). */
+const expandable = "group/action inline-flex h-10 items-center rounded-full px-3 text-small font-semibold";
+const expandableLabel = "max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover/action:ml-2 group-hover/action:max-w-40 group-hover/action:opacity-100 group-focus-visible/action:ml-2 group-focus-visible/action:max-w-40 group-focus-visible/action:opacity-100 motion-safe:transition-all motion-safe:duration-300";
 
 export async function CommitteeSection({committee, count = 5}: {committee: Committee | null; count?: number}) {
     const t = await getTranslations("home");
@@ -249,9 +284,9 @@ export async function CommitteeSection({committee, count = 5}: {committee: Commi
         <Container className="flex flex-col gap-10 py-20 md:py-28">
             <SectionHeader title={committee.title} action={<ViewAllLink href={`/committees/${committee.slug}`}>{t("view_committee")}</ViewAllLink>}/>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-                {committee.members.slice(0, count).map((m, i) => (
+                {committee.members.slice(0, count).map((m) => (
                     <li key={m.person.slug}>
-                        <PersonCard person={m.person} role={m.role} roleHref={postHref(m.postSlug, m.committeeSlug)} tone={toneAt(i)}/>
+                        <PersonCard person={m.person} role={m.role} roleHref={postHref(m.postSlug, m.committeeSlug)}/>
                     </li>
                 ))}
             </ul>

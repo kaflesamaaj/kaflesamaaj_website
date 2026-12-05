@@ -229,22 +229,6 @@
     "legacyUrl": "https://kaflesamaj.com/member/42"
   },
   {
-    "id": "deependra-prasad-kafle",
-    "name": {
-      "ne": "दिपेन्द्र प्रसाद काफ्ले",
-      "en": "Deependra Prasad Kafle"
-    },
-    "photo": {
-      "url": "https://kaflesamaj.com/uploads/member/main__1777884960.jpg"
-    },
-    "address": {
-      "ne": "Waling-02, Syangja"
-    },
-    "membershipType": "lifetime",
-    "order": 16,
-    "legacyUrl": "https://kaflesamaj.com/member/43"
-  },
-  {
     "id": "raj-kumar-kafle",
     "name": {
       "ne": "राज कुमार काफ्ले",
@@ -439,8 +423,9 @@
       "en": "Waling-02, Armadikhola, Syangja"
     },
     "phone": "9851249798",
-    "order": 2,
-    "legacyUrl": "https://kaflesamaj.com/committee/deependra-kafle"
+    "order": 16,
+    "legacyUrl": "https://kaflesamaj.com/committee/deependra-kafle",
+    "membershipType": "lifetime"
   },
   {
     "id": "damodar-kafle",

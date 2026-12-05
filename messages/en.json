@@ -51,9 +51,10 @@
         "view_all_notices": "All notices",
         "view_all_news": "All news",
         "about_title": "About us",
-        "banshabali_title": "The Kafle Banshabali",
+        "banshabali_title": "Kafle Banshabali",
         "banshabali_description": "Add your name to the Banshabali and discover your roots and ancestors. Preserve your history and that of your ancestors so future generations can know you.",
         "open_digital_banshabali": "Open Digital Banshabali",
+        "open_tree_profile": "Open this profile in the Digital Banshabali",
         "download_banshabali": "Banshabali PDF",
         "banshabali_versions": "All versions",
         "latest_version": "Latest",
@@ -278,7 +279,7 @@
         "meta_description": "Explore the family tree of the Shandilya-gotra Kafle family online. Find your ancestors and branch, add missing relatives and download the Kafle Banshabali PDF.",
         "keywords": "Kafle Banshabali, Digital Banshabali, Kafle family tree, Kafle genealogy, Shandilya gotra, Kafle Samaaj, Banshawali PDF, Nepali genealogy",
         "eyebrow": "A digital record by Kafle Samaaj",
-        "title": "The Digital Kafle Banshabali",
+        "title": "Digital Kafle Banshabali",
         "lead": "Generations of the Kafle family tree, together in one place online. Find your ancestors, see where your branch fits, and add your name for the generations to come.",
         "tree_alt": "The Digital Kafle Banshabali family tree, linking generations, couples and children",
         "intro_title": "What is the Banshabali, and why digital?",
@@ -375,7 +376,8 @@
         ],
         "cta_title": "Find your family today",
         "cta_description": "Open the Digital Banshabali, or fill in the form to add missing names.",
-        "read": "Read"
+        "read": "Read",
+        "version": "{year} Version"
     },
     "positions": {
         "title": "Positions",
