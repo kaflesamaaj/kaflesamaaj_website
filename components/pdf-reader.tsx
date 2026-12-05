@@ -17,7 +17,7 @@ import type {DownloadVersion} from "@/components/home/sections";
  * PDF embedding doesn't work on most phones (Android shows nothing, iOS only
  * the first page).
  *
- * Files are loaded with range requests (same-origin, see next.config.ts), so
+ * Files are loaded with range requests (same-origin, see app/api/pdf), so
  * a several-hundred-MB PDF opens after a few hundred KB and only the pages
  * read are fetched. Pinch (touch) and ctrl/⌘+wheel (trackpad) zoom the pages,
  * not the page chrome.

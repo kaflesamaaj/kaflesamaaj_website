@@ -10,15 +10,15 @@ import {apiVersion, dataset, isSanityConfigured, projectId} from "../env";
  * webhook → /api/revalidate → revalidateTag(<type>), so content updates go
  * live within seconds without a rebuild or redeploy.
  *
- * When the webhook is not set up (no SANITY_REVALIDATE_SECRET), results fall
- * back to a time-based refresh so edits still appear within 5 minutes.
+ * Results also refresh on their own after a minute, webhook or not, so a
+ * missing or failing webhook can never leave the site on old content (e.g. a
+ * replaced Banshabali PDF): the webhook only makes it instant.
  *
  * In development nothing is cached (webhooks can't reach localhost), so
  * Studio edits show up on the next reload.
  */
 
-const hasWebhook = Boolean(process.env.SANITY_REVALIDATE_SECRET);
-const CACHE_SECONDS: number | false = process.env.NODE_ENV === "development" ? 0 : hasWebhook ? false : 300;
+const CACHE_SECONDS = process.env.NODE_ENV === "development" ? 0 : 60;
 
 export const client = isSanityConfigured
     ? createClient({
