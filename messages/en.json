@@ -128,7 +128,7 @@
         },
         "committees": {
             "title": "Committees",
-            "description": "The central, provincial, district and local committees of Kafle Samaaj."
+            "description": "The central, provincial, district and municipal committees of Kafle Samaaj."
         },
         "members": {
             "title": "Members",
@@ -168,7 +168,7 @@
             "central": "Central Committee",
             "provincial": "Provincial Committees",
             "district": "District Committees",
-            "local": "Local Committees"
+            "local": "Municipal Committees"
         },
         "members_count": "{count, plural, one {# office bearer} other {# office bearers}}",
         "tenure": "Tenure",
@@ -187,7 +187,8 @@
         "tenure_since": "Since {start}",
         "tenure_until": "Until {end}",
         "succeeded_by": "Succeeded by",
-        "clear": "Clear search"
+        "clear": "Clear search",
+        "by_area": "Committees by area"
     },
     "members": {
         "search": "Search by name",

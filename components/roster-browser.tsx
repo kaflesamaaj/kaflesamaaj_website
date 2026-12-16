@@ -8,7 +8,7 @@ import type {Committee, CommitteeMember, RosterGroup, RosterStatus} from "@/lib/
 import {matchesAll, normalize} from "@/lib/search";
 import {nepaliDigits} from "@/lib/digits";
 import {cn} from "@/lib/utils";
-import {formatTenure, MemberTile, postHref} from "@/components/people";
+import {AreaGroups, formatTenure, MemberTile, postHref} from "@/components/people";
 
 /**
  * Committee roster with a current / former switch and an instant search.
@@ -17,6 +17,10 @@ import {formatTenure, MemberTile, postHref} from "@/components/people";
  * Banshabali and shareable; the search filters the loaded list in the browser
  * by name, post and committee, and keeps its text across the switch (?q=).
  * Members stay in the order editors set in Banshabali.
+ *
+ * Without a search the central committee is shown in full and the rest are
+ * compact area cards, one level at a time, grouped by their parent area.
+ * A search lists every matching member under their committee.
  */
 export function RosterBrowser({
     groups,
@@ -52,6 +56,7 @@ export function RosterBrowser({
     const people = (count: number) => t("results", {count, n: locale === "ne" ? nepaliDigits(String(count)) : String(count)});
     const [query, setQuery] = useState(initialQuery);
     const deferred = useDeferredValue(query);
+    const [level, setLevel] = useState<string | null>(null);
 
     // One normalized haystack per member: name, post, committee.
     const indexed = useMemo(
@@ -88,6 +93,27 @@ export function RosterBrowser({
         return `${basePath}${qs ? `?${qs}` : ""}${anchor ? `#${anchor}` : ""}`;
     };
     const tenureText = (key: "tenure_range" | "tenure_since" | "tenure_until", values: Record<string, string>) => t(key, values);
+    const searching = deferred.trim() !== "";
+    const areaLevels = shown.filter((g) => g.level !== "central");
+    const activeLevel = areaLevels.find((g) => g.level === level) ?? areaLevels[0];
+
+    const committeeBlock = (c: Committee, heading: "h2" | "h3") => {
+        const Heading = heading;
+        return (
+            <div key={c.slug} className="flex flex-col gap-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <Heading id={`committee-${c.slug}`} className={heading === "h2" ? "text-h2" : "text-title"}>
+                        {[c.area, c.title].filter(Boolean).join(" ")}
+                        <span className="ml-2 text-small font-normal text-muted-foreground">{people(c.members.length)}</span>
+                    </Heading>
+                    <Link href={`/committees/${c.slug}${status === "past" ? "?status=past" : ""}`} className="inline-flex items-center gap-1 text-small font-semibold text-primary hover:underline hover:underline-offset-4">
+                        {t("open_committee")} <ArrowRight className="size-4" aria-hidden/>
+                    </Link>
+                </div>
+                <Tiles committee={c} byPost={groupByPost} tenureText={tenureText} late={tm("late")} successor={t("succeeded_by")} people={people}/>
+            </div>
+        );
+    };
 
     return (
         <div className="flex flex-col gap-10">
@@ -144,32 +170,43 @@ export function RosterBrowser({
                 <Empty>{t("no_results", {query: deferred})}</Empty>
             ) : single ? (
                 <Tiles committee={shown[0].committees[0]} byPost={groupByPost} tenureText={tenureText} late={tm("late")} successor={t("succeeded_by")} people={people}/>
+            ) : searching ? (
+                <div className="flex flex-col gap-12">{shown.flatMap((g) => g.committees.map((c) => committeeBlock(c, "h3")))}</div>
             ) : (
                 <div className="flex flex-col gap-16">
-                    {shown.map((g) => (
-                        <section key={g.level} aria-labelledby={g.committees.length > 1 ? `level-${g.level}` : `committee-${g.committees[0].slug}`} className="flex flex-col gap-8">
-                            {/* A level with one committee (often just the central one) needs no second heading. */}
-                            {g.committees.length > 1 && (
-                                <h2 id={`level-${g.level}`} className="text-h2">
-                                    {t(`levels.${g.level}`)}
+                    {shown
+                        .filter((g) => g.level === "central")
+                        .flatMap((g) => g.committees.map((c) => committeeBlock(c, "h2")))}
+
+                    {activeLevel && (
+                        <section aria-labelledby="by-area" className="flex flex-col gap-8">
+                            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                                <h2 id="by-area" className="text-h2">
+                                    {t("by_area")}
                                 </h2>
-                            )}
-                            {g.committees.map((c) => (
-                                <div key={c.slug} className="flex flex-col gap-4">
-                                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                                        <h3 id={`committee-${c.slug}`} className={g.committees.length > 1 ? "text-title" : "text-h2"}>
-                                            {[c.area, c.title].filter(Boolean).join(" ")}
-                                            <span className="ml-2 text-small font-normal text-muted-foreground">{people(c.members.length)}</span>
-                                        </h3>
-                                        <Link href={`/committees/${c.slug}${status === "past" ? "?status=past" : ""}`} className="inline-flex items-center gap-1 text-small font-semibold text-primary hover:underline hover:underline-offset-4">
-                                            {t("open_committee")} <ArrowRight className="size-4" aria-hidden/>
-                                        </Link>
+                                {areaLevels.length > 1 && (
+                                    <div role="tablist" aria-label={t("by_area")} className="inline-flex w-fit flex-wrap rounded-full bg-surface p-1">
+                                        {areaLevels.map((g) => (
+                                            <button
+                                                key={g.level}
+                                                type="button"
+                                                role="tab"
+                                                aria-selected={g === activeLevel}
+                                                onClick={() => setLevel(g.level)}
+                                                className={cn(
+                                                    "inline-flex h-10 items-center rounded-full px-5 font-medium whitespace-nowrap transition-colors",
+                                                    g === activeLevel ? "bg-foreground text-background" : "text-foreground/70 hover:text-foreground",
+                                                )}
+                                            >
+                                                {t(`levels.${g.level}`)}
+                                            </button>
+                                        ))}
                                     </div>
-                                    <Tiles committee={c} byPost={groupByPost} tenureText={tenureText} late={tm("late")} successor={t("succeeded_by")} people={people}/>
-                                </div>
-                            ))}
+                                )}
+                            </div>
+                            <AreaGroups committees={activeLevel.committees} status={status} count={people} locale={locale}/>
                         </section>
-                    ))}
+                    )}
                 </div>
             )}
         </div>
@@ -203,12 +240,12 @@ function Tiles({
     );
     if (!byPost) return grid(committee.members);
 
-    // Posts in the order their first holder appears (the dragged order), each with its holders.
+    // Posts most senior first, each with its holders in the dragged order.
     const posts = new Map<string, CommitteeMember[]>();
     for (const m of committee.members) posts.set(m.title, [...(posts.get(m.title) ?? []), m]);
     return (
-        <div className="flex flex-col gap-6">
-            {[...posts].map(([title, members]) => (
+        <div className="flex flex-col gap-8">
+            {[...posts].sort(([, a], [, b]) => a[0].rank - b[0].rank).map(([title, members]) => (
                 <div key={title} className="flex flex-col gap-3">
                     <p className="text-small font-semibold text-foreground/80">
                         {/* The post heading opens that seat's history. */}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {Link} from "@/i18n/navigation";
-import type {CommitteeMember, Person, Tenure} from "@/lib/content";
+import {ArrowRight} from "lucide-react";
+import type {Committee, CommitteeMember, Person, RosterStatus, Tenure} from "@/lib/content";
 import {cn} from "@/lib/utils";
 
 /*
@@ -106,6 +107,58 @@ export function MemberTile({
                     </span>
                 )}
             </span>
+        </div>
+    );
+}
+
+/**
+ * One committee as a compact row: its area, who leads it, how many sit on it.
+ * The whole card opens the committee.
+ */
+export function AreaCard({committee, status, count}: {committee: Committee; status: RosterStatus; count: string}) {
+    const lead = committee.members.find((m) => m.isLeadership) ?? committee.members[0];
+    return (
+        <Link
+            href={`/committees/${committee.slug}${status === "past" ? "?status=past" : ""}`}
+            className="group flex h-full items-center gap-3 rounded-2xl bg-surface p-3 pr-4 transition-[background-color,transform] hover:bg-surface-strong active:scale-[0.99]"
+        >
+            {lead && <PersonAvatar person={lead.person} className="size-12 rounded-xl"/>}
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="truncate font-semibold group-hover:text-primary">{committee.area || committee.title}</span>
+                {lead && <span className="truncate text-small text-muted-foreground">{lead.title}: {lead.person.name}</span>}
+            </span>
+            <span className="shrink-0 text-meta text-muted-foreground">{count}</span>
+            <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden/>
+        </Link>
+    );
+}
+
+/** Committees grouped under their parent area (district → province, municipality → district), names sorted. */
+export function byParentArea(committees: Committee[], locale: string): [string, Committee[]][] {
+    const parent = (c: Committee) => (c.level === "local" ? [c.district, c.province] : c.level === "district" ? [c.province] : []).filter(Boolean).join(", ");
+    const groups = new Map<string, Committee[]>();
+    for (const c of [...committees].sort((a, b) => (a.area || a.title).localeCompare(b.area || b.title, locale))) {
+        groups.set(parent(c), [...(groups.get(parent(c)) ?? []), c]);
+    }
+    return [...groups].sort(([a], [b]) => a.localeCompare(b, locale));
+}
+
+/** Area cards under their parent-area headings (`headings={false}` inside a parent's own page, where they repeat it). */
+export function AreaGroups({committees, status, count, locale, headings = true}: {committees: Committee[]; status: RosterStatus; count: (n: number) => string; locale: string; headings?: boolean}) {
+    return (
+        <div className="flex flex-col gap-8">
+            {byParentArea(committees, locale).map(([parent, items]) => (
+                <div key={parent || "-"} className="flex flex-col gap-3">
+                    {parent && headings && <h3 className="text-small font-semibold text-muted-foreground">{parent}</h3>}
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {items.map((c) => (
+                            <li key={c.slug}>
+                                <AreaCard committee={c} status={status} count={count(c.members.length)}/>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
         </div>
     );
 }

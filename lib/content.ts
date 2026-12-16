@@ -119,6 +119,8 @@ export interface Role {
     title: string;
     post: string;
     postSlug: string;
+    /** Smaller = more senior (अध्यक्ष before सदस्य). */
+    rank: number;
     isLeadership: boolean;
     /** Seats on one committee at one time; null = any number. A limited seat has a history of holders. */
     maxHolders: number | null;
@@ -165,6 +167,9 @@ export interface CommitteeSummary {
     levelLabel: string;
     title: string;
     area?: string | null;
+    /** The committee's place in the address chain, for grouping by area. */
+    province?: string | null;
+    district?: string | null;
     description?: string | null;
     memberCount: number;
 }
@@ -309,6 +314,7 @@ function toRole(a: ApiAssignment, locale: Locale): Role {
         title: pick(a.title, locale) || pick(a.post.title, locale)!,
         post: pick(a.post.title, locale)!,
         postSlug: a.post.slug,
+        rank: a.post.rank,
         isLeadership: a.post.is_leadership,
         maxHolders: a.post.max_holders,
         committee: a.committee ? [pick(a.committee.area, locale), pick(a.committee.title, locale)].filter(Boolean).join(" ") : null,
@@ -330,6 +336,8 @@ function toSummary(c: ApiCommittee, locale: Locale): CommitteeSummary {
         levelLabel: pick(c.level.label, locale)!,
         title: pick(c.title, locale)!,
         area: pick(c.area, locale),
+        province: pick(c.address?.province, locale),
+        district: pick(c.address?.district, locale),
         description: c.description,
         memberCount: c.member_count ?? 0,
     };

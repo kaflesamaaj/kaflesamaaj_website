@@ -62,6 +62,8 @@ export interface ApiCommitteeRef {
     title: Text;
     area: Text | null;
     level: {value: Level; label: Text};
+    /** Where the committee sits, broadest first; null above its level. */
+    address?: {province: Text | null; district: Text | null; municipality: Text | null};
 }
 
 export interface ApiCommittee extends ApiCommitteeRef {
