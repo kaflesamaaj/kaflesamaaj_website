@@ -61,7 +61,7 @@ export const postQuery = defineQuery(`*[_type == "post" && postType == $postType
  */
 
 /** Site settings → Committees & members. */
-export const peopleSettingsQuery = defineQuery(`*[_id == "siteSettings"][0].people{featuredCommittee, homeCount, membersPost, foundersPost}`);
+export const peopleSettingsQuery = defineQuery(`*[_id == "siteSettings"][0].people{featuredCommittee, homeCount}`);
 
 /** Website extras per Banshabali person id. */
 export const profileExtrasQuery = defineQuery(`*[_type == "personProfile" && defined(person.id)]{

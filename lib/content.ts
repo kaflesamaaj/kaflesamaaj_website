@@ -144,6 +144,8 @@ export interface PersonDetail extends Person {
     email?: string | null;
     bio?: string | null;
     profileUrl: string;
+    isFounder: boolean;
+    isLifetimeMember: boolean;
     roles: Role[];
 }
 
@@ -191,8 +193,6 @@ export type RosterStatus = "current" | "past";
 export interface PeopleSettings {
     featuredCommittee?: string | null;
     homeCount: number;
-    membersPost: string;
-    foundersPost: string;
 }
 
 export interface Publication {
@@ -254,15 +254,13 @@ export const getPost = cache(async (postType: PostType, slug: string, locale: Lo
 
 // ─── People & committees: Banshabali API + Sanity extras ────────────────
 
-const DEFAULT_PEOPLE_SETTINGS: PeopleSettings = {homeCount: 5, membersPost: "life-member", foundersPost: "founder"};
+const DEFAULT_PEOPLE_SETTINGS: PeopleSettings = {homeCount: 5};
 
 export const getPeopleSettings = cache(async (): Promise<PeopleSettings> => {
     const s = await sanityFetch<Partial<PeopleSettings> | null>({query: q.peopleSettingsQuery, tags: ["siteSettings"], fallback: null});
     return {
         featuredCommittee: s?.featuredCommittee || null,
         homeCount: s?.homeCount || DEFAULT_PEOPLE_SETTINGS.homeCount,
-        membersPost: s?.membersPost || DEFAULT_PEOPLE_SETTINGS.membersPost,
-        foundersPost: s?.foundersPost || DEFAULT_PEOPLE_SETTINGS.foundersPost,
     };
 });
 
@@ -447,14 +445,13 @@ export const getRoster = cache(async (locale: Locale, status: RosterStatus = "cu
 });
 
 /**
- * Holders of one post outside any committee: life members, founders …
- * Founders stay listed after they pass away (status=all); members only while current.
+ * Lifetime members or founders: people ticked so in Banshabali (every
+ * committee member is a lifetime member), whether or not they hold a post.
  */
 export const getMembers = cache(async (locale: Locale, kind: "members" | "founders" = "members"): Promise<Person[]> => {
-    const settings = await getPeopleSettings();
-    const post = kind === "founders" ? settings.foundersPost : settings.membersPost;
+    const flag = kind === "founders" ? {founder: true} : {lifetime_member: true};
     const [people, extras] = await Promise.all([
-        banshabaliAll<ApiPersonWithRoles>("people/", {post, status: kind === "founders" ? "all" : "current", ordering: "name"}),
+        banshabaliAll<ApiPersonWithRoles>("people/", {...flag, status: "all", ordering: "name"}),
         getProfileExtras(locale),
     ]);
     const order = (p: ApiPersonWithRoles) => Math.min(...p.roles.map((r) => r.order), Number.MAX_SAFE_INTEGER);
@@ -476,6 +473,8 @@ export const getPerson = cache(async (id: string, locale: Locale): Promise<Perso
         email: extra?.email,
         bio: extra?.bio,
         profileUrl: p.profile_url,
+        isFounder: p.is_founder,
+        isLifetimeMember: p.is_lifetime_member,
         roles: p.roles.map((r) => toRole(r, locale)),
     };
 });

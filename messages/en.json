@@ -193,6 +193,7 @@
         "search": "Search by name",
         "count": "{count, plural, one {# member} other {# members}}",
         "no_results": "No one matches \"{query}\".",
+        "lifetime_member": "Lifetime member",
         "founder": "Founder",
         "phone": "Phone",
         "email": "Email",

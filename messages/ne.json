@@ -193,6 +193,7 @@
         "search": "नामबाट खोज्नुहोस्",
         "count": "{count, plural, other {# सदस्य}}",
         "no_results": "\"{query}\" सँग मिल्ने कोही भेटिएन।",
+        "lifetime_member": "आजीवन सदस्य",
         "founder": "संस्थापक",
         "phone": "फोन",
         "email": "इमेल",

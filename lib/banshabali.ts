@@ -40,6 +40,9 @@ export interface ApiPerson {
     last_name: string;
     gender: "M" | "F";
     is_deceased: boolean;
+    /** Ticked in Banshabali; every committee member is a lifetime member. */
+    is_founder: boolean;
+    is_lifetime_member: boolean;
     photo: string | null;
     profile_url: string;
 }

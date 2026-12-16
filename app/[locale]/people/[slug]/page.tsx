@@ -4,7 +4,7 @@ import {getTranslations, setRequestLocale} from "next-intl/server";
 import {ArrowRight, ArrowUpRight, CalendarDays, Mail, Phone, Users} from "lucide-react";
 import type {Locale} from "@/i18n/routing";
 import {Link} from "@/i18n/navigation";
-import {getAllSlugs, getBanshabaliToday, getPeopleSettings, getPerson, getRoster, getSeatHistory, type Role, type RosterStatus} from "@/lib/content";
+import {getAllSlugs, getBanshabaliToday, getPerson, getRoster, getSeatHistory, type Role, type RosterStatus} from "@/lib/content";
 import {nepaliDigits} from "@/lib/digits";
 import {pageMetadata} from "@/lib/seo";
 import {cn} from "@/lib/utils";
@@ -20,6 +20,7 @@ export async function generateStaticParams() {
 
 const headline = (r?: Role) => (r ? [r.title, r.committee].filter(Boolean).join(", ") : undefined);
 const seatKey = (r: Role) => `${r.committeeSlug}:${r.postSlug}`;
+const LEGACY_POSTS = new Set(["founder", "life-member"]);
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
     const {locale, slug} = await params;
@@ -42,27 +43,32 @@ export default async function Page({params, searchParams}: Props) {
     const p = await getPerson(decodeURIComponent(slug), locale);
     if (!p) notFound();
     // The roster at the bottom: everyone else, so moving between people needs no trip back.
-    const [t, settings, roster, today] = await Promise.all([getTranslations(), getPeopleSettings(), getRoster(locale, rosterStatus), getBanshabaliToday()]);
+    const [t, roster, today] = await Promise.all([getTranslations(), getRoster(locale, rosterStatus), getBanshabaliToday()]);
     const year = today ? (locale === "ne" ? nepaliDigits(today.bsYear) : today.bsYear) : "";
     const tenureText: TenureText = (key, values) => t(`committees.${key}`, values);
 
     // API order: current first, then upcoming, then former (most recent first).
     const current = p.roles.filter((r) => r.status !== "past");
-    // Posts outside any committee (आजीवन सदस्य, संस्थापक …) read as badges.
-    const badges = [...new Map(current.filter((r) => !r.committeeSlug).map((r) => [r.postSlug, r])).values()];
+    // Founder and lifetime member are ticks in Banshabali; other posts outside any committee read as badges too.
+    // shortcut: the old founder / life-member posts are skipped by slug; drop the filter once they are deleted in Banshabali.
+    const badges = [
+        ...(p.isFounder ? [{key: "founder", label: t("members.founder"), href: "/founders"}] : []),
+        ...(p.isLifetimeMember ? [{key: "lifetime", label: t("members.lifetime_member"), href: "/members"}] : []),
+        ...[...new Map(current.filter((r) => !r.committeeSlug && !LEGACY_POSTS.has(r.postSlug)).map((r) => [r.postSlug, r])).values()]
+            .map((r) => ({key: r.postSlug, label: r.title, href: postHref(r.postSlug)})),
+    ];
     const committeePosts = current.filter((r) => r.committeeSlug);
 
     // A limited seat (अध्यक्ष, महासचिव …) gets its whole history: the holder now and every predecessor.
     const seats = [...new Map(p.roles.filter((r) => r.committeeSlug && r.maxHolders).map((r) => [seatKey(r), r])).values()];
     const histories = await Promise.all(seats.map(async (r) => ({seat: r, holders: await getSeatHistory(r.committeeSlug!, r.postSlug, locale)})));
-    const inHistory = new Set(histories.filter((h) => h.holders.length > 1).map((h) => seatKey(h.seat)));
-    // Former posts not already told by a seat history.
-    const former = p.roles.filter((r) => r.status === "past" && !inHistory.has(seatKey(r)));
+    // The person's own history: every finished post, latest first (API order), seat histories or not.
+    const former = p.roles.filter((r) => r.status === "past" && !LEGACY_POSTS.has(r.postSlug));
 
     const home = committeePosts[0] ?? p.roles.find((r) => r.committeeSlug);
     const parent = home
         ? {label: home.committee ?? t("nav.committees"), href: `/committees/${home.committeeSlug}`}
-        : p.roles.some((r) => r.postSlug === settings.foundersPost)
+        : p.isFounder
           ? {label: t("nav.founders"), href: "/founders"}
           : {label: t("nav.members"), href: "/members"};
 
@@ -75,9 +81,9 @@ export default async function Page({params, searchParams}: Props) {
                 {badges.length > 0 && (
                     <ul className="flex flex-wrap gap-2">
                         {badges.map((b) => (
-                            <li key={b.postSlug}>
-                                <Link href={postHref(b.postSlug)} className="inline-flex rounded-full bg-primary-soft px-3.5 py-1 text-small font-semibold text-primary-soft-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
-                                    {b.title}
+                            <li key={b.key}>
+                                <Link href={b.href} className="inline-flex rounded-full bg-primary-soft px-3.5 py-1 text-small font-semibold text-primary-soft-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+                                    {b.label}
                                 </Link>
                             </li>
                         ))}

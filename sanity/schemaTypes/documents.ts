@@ -12,7 +12,6 @@ import {viewablePdfUrl} from "../../lib/pdf-url";
 import {BanshabaliPersonInput, banshabaliChoice} from "../components/BanshabaliInputs";
 
 const committeeChoice = banshabaliChoice("committees");
-const postChoice = banshabaliChoice("posts");
 
 /** Slug source: the English title if it has been translated, otherwise the Nepali one. */
 const slugFrom = (field: string) => (doc: SanityDocument) => {
@@ -88,22 +87,6 @@ export const siteSettings = defineType({
                     components: {input: committeeChoice},
                 }),
                 defineField({name: "homeCount", title: "Office bearers on the home page", type: "number", initialValue: 5, validation: (r) => r.min(1).max(20).integer()}),
-                defineField({
-                    name: "membersPost",
-                    title: "Members page lists holders of",
-                    description: "Usually आजीवन सदस्य (life-member).",
-                    type: "string",
-                    initialValue: "life-member",
-                    components: {input: postChoice},
-                }),
-                defineField({
-                    name: "foundersPost",
-                    title: "Founders page lists holders of",
-                    description: "Usually संस्थापक (founder).",
-                    type: "string",
-                    initialValue: "founder",
-                    components: {input: postChoice},
-                }),
             ],
         }),
     ],
